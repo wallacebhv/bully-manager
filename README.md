@@ -1,0 +1,2 @@
+# bully-manager
+Eishockey manager
