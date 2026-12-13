@@ -46,6 +46,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .top p{margin:2px 0 0;font-size:13px;color:var(--head-sub);line-height:1.25}
 .pill{display:inline-block;vertical-align:middle;margin-left:6px;background:var(--signal);color:#2A1F00;border-radius:4px;padding:2px 6px;font:700 10px var(--body);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .hbtn{display:inline-flex;align-items:center;gap:4px;margin-top:6px;min-height:30px;padding:0 10px;border-radius:15px;border:2px solid var(--head-sub);background:rgba(0,0,0,.3);color:var(--head-sub);font:700 13px/1 var(--body)}
+.hrow{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.hrow .hbtn{padding:0 9px}
+@media (max-width:419px){.hbl{display:none}.hrow .hbtn{padding:0 8px}}
+@media (max-width:359px){.hrow{flex-wrap:nowrap;gap:3px}.hrow .hbtn{padding:0 4px;min-height:28px;font-size:12px;border-width:1.5px}.hrow .hbtn:first-child{font-size:0;gap:0}.hrow .hbtn:first-child i{font-size:12px;width:16px;height:16px}}
+.fbk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
 .hbtn i{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--head-sub);color:var(--head);align-items:center;justify-content:center;font-weight:800}
 .tbtn{flex:none;border-radius:10px;border:2px solid var(--grass);background:rgba(0,0,0,.25);color:var(--head-ink);padding:0;line-height:0}
 #mgh{width:40px;height:44px;overflow:hidden}
@@ -536,7 +540,7 @@ html[data-theme=light] .segc{background:rgba(14,34,54,.08)}
 </style></head><body><div id="roombg" aria-hidden="true"></div>
 <header class="top" id="topbar"><div class="in">
   <span id="hc"></span>
-  <div class="grow"><h1><span class="hlg" id="hlg" aria-hidden="true"></span>Bully-Manager<span class="pill" id="edp">Normal</span></h1><p id="sub"></p><button class="hbtn" data-act="help" aria-label="Anleitung: So funktioniert das Spiel"><i>i</i>Hilfe</button></div>
+  <div class="grow"><h1><span class="hlg" id="hlg" aria-hidden="true"></span>Bully-Manager<span class="pill" id="edp">Normal</span></h1><p id="sub"></p><span class="hrow"><button class="hbtn" data-act="help" aria-label="Anleitung: So funktioniert das Spiel"><i>i</i>Hilfe</button><button class="hbtn" data-act="savego" aria-label="Spielstand sichern">💾<span class="hbl"> Sichern</span></button><button class="hbtn" data-tab="fb" aria-label="Feedback senden">💬<span class="hbl"> Feedback</span></button></span></div>
   <button id="mgh" class="tbtn" data-tab="office" aria-label="Dein Manager, öffnet das Büro"></button>
   <button id="ptsb" class="tbtn" data-tab="shop" aria-label="Deine Pucks, öffnet den Shop"><span id="ptsl"></span><b id="pts">0</b></button>
   <span class="tcol"><button id="menuBtn" class="tbtn" data-act="menu" aria-label="Hauptmenü">☰</button><button id="setBtn" class="tbtn" data-tab="set" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button></span>
@@ -557,6 +561,7 @@ html[data-theme=light] .segc{background:rgba(14,34,54,.08)}
   <section id="v-tm" aria-label="Transfermarkt" hidden></section>
   <section id="v-shop" aria-label="Shop" hidden></section>
   <section id="v-set" aria-label="Einstellungen" hidden></section>
+  <section id="v-fb" aria-label="Feedback" hidden></section>
 </main>
 <nav class="tabs" aria-label="Bereiche"><div class="in">
   <button data-act="nav" data-g="home" aria-current="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3L2 12h3v8h5v-5h4v5h5v-8h3z"/></svg>Home</button>
@@ -899,7 +904,7 @@ function Q(id){if(!pidx)PI();return pidx[id]||P(id)}
 function roster(tid){return S.pl.filter(function(p){return p.t===tid&&!p.y})}
 function youth(){return S.pl.filter(function(p){return p.t===S.club&&p.y})}
 function news(t,k){S.news.unshift({md:S.md,yr:S.yr,t:t,k:k||""});if(S.news.length>45)S.news.length=45}
-var TIPS={tz:["Trainingszentrum","Ein langfristiges Ziel für deine Pucks. Jede Stufe lässt junge Spieler und Talente in der Akademie schneller wachsen.","Ab Stufe 3 legen auch Spieler bis 31 Jahre manchmal noch zu. Es wirkt automatisch, du musst nichts weiter tun. Bei einem Vereinswechsel bleibt es beim alten Verein."],
+var TIPS={save:["Spielstand sichern","Das Spiel speichert automatisch, aber nur auf diesem Gerät und in diesem Browser. Mit einer Datei nimmst du deinen Spielstand mit.","So geht der Umzug: 1. „Als Datei sichern“ oder „Teilen“ (z. B. per WhatsApp oder E-Mail an dich selbst). 2. Auf dem neuen Gerät das Spiel öffnen, Einstellungen, „Datei laden“ und die Datei wählen. Alternativ geht es mit dem Code weiter unten."],tz:["Trainingszentrum","Ein langfristiges Ziel für deine Pucks. Jede Stufe lässt junge Spieler und Talente in der Akademie schneller wachsen.","Ab Stufe 3 legen auch Spieler bis 31 Jahre manchmal noch zu. Es wirkt automatisch, du musst nichts weiter tun. Bei einem Vereinswechsel bleibt es beim alten Verein."],
  bid:["Angebot für deinen Spieler","Andere Vereine wollen manchmal einen deiner Leistungsträger kaufen. Du entscheidest: verkaufen und Pucks kassieren oder behalten.","Das Angebot gilt 3 Spieltage. Verkaufst du, schickt der Käufer seinen schwächsten Spieler auf der Position auf den Transfermarkt."],mgp:["Dein Manager","Wähle eines der vier Porträts. Es erscheint oben rechts und im Büro.","Mit „Eigene Figur“ baust du dir deinen Manager selbst, mit Hautfarbe, Haaren, Jacke und Extras. Das kostet nichts und hat keinen Einfluss aufs Spiel."],
  lines:["Reihen und Energie","Im Eishockey wechseln die Spieler alle paar Minuten. Die 1. Reihe spielt am meisten, die 4. am wenigsten, also gehören deine Besten nach oben.","Symbole: 🎯 Sniper trifft öfter, 🅰️ Spielmacher bereitet mehr vor, 🧱 Abwehrbrocken macht hinten dicht, C ist der Kapitän. Pfeile zeigen die Entwicklung seit Saisonbeginn: ↑ grün wurde besser, ↓ rot hat abgebaut. Der Balken unter jedem Spieler zeigt die Energie. Unter 50 % wird er rot und der Spieler schwächer. Ein ⚠ heißt: falsche Position, der Spieler bringt dort weniger."],
  spez:["Powerplay und Unterzahl","Bei einer Strafe muss ein Spieler für 2 Minuten auf die Strafbank. Hast du dann einen Mann mehr, ist das <b>Powerplay (PP)</b>: deine 3 PP-Stürmer und 2 PP-Verteidiger kommen aufs Eis.","Hast du einen weniger, ist das <b>Unterzahl (UZ)</b>: 2 Stürmer und 2 Verteidiger. Für PP lohnen sich die stärksten Stürmer, für UZ gute Verteidiger."],
@@ -1796,14 +1801,25 @@ function vShop(){var h=balHtml()+'<h2>🛒 Shop</h2>';if(shopMsg)h+='<div class=
   h+='<p class="meta">Pucks bekommst du für jedes Spiel: Sieg 30, Sieg nach Overtime 22, Niederlage nach Overtime 12, Niederlage 8, dazu 2 pro Tor. Playoff-Siege, Serien und der Titel bringen extra.</p>';
   return h}
 /* ===== Einstellungen ===== */
+function canShareFile(){try{return !!(navigator.canShare&&window.File&&navigator.canShare({files:[new File(["{}"],"t.json",{type:"application/json"})]}))}catch(e){return false}}
+var APPV="42",FBMAIL="",FBWA="",fbK=0,fbMsg="",fbDraft="";
+var FBK=[["🐞","Fehler"],["💡","Wunsch"],["👍","Lob"]];
+function fbText(){var el=document.getElementById("fbt"),t=el?el.value.trim():"";fbDraft=t;var ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?"iPhone/iPad":/Android/.test(ua)?"Android":"PC";
+  return "Bully-Manager Feedback: "+FBK[fbK][0]+" "+FBK[fbK][1]+"\n\n"+(t||"(kein Text)")+"\n\n— Version "+APPV+" · "+(S&&S.club!=null?tname(S.club)+" · Saison "+(S.yr+1)+" · Spieltag "+Math.min(S.md+1,MDN):"kein Spielstand")+" · "+dev}
+function vFb(){var h=back("setback")+'<h2>💬 Feedback</h2>';if(fbMsg)h+='<div class="msg" role="status">'+esc(fbMsg)+'</div>';
+  h+='<div class="panel"><p class="meta" style="margin:0 0 8px">Fehler gefunden oder eine Idee? Schreib es kurz auf und schick es ab. Spielstand und Gerät hängen wir automatisch an, damit sich der Fehler nachstellen lässt.</p><div class="fbk seg" role="group" aria-label="Art">'+FBK.map(function(x,i){return '<button data-act="fbk" data-v="'+i+'" aria-pressed="'+(fbK===i)+'">'+x[0]+' '+x[1]+'</button>'}).join("")+'</div>'
+   +'<label class="meta" for="fbt">Was ist passiert oder was wünschst du dir?</label><textarea class="inp" id="fbt" rows="5" maxlength="1500" style="margin:4px 0 8px" placeholder="z. B. Beim Live-Spiel hängt der Ticker, wenn ich auf Pause drücke.">'+esc(fbDraft)+'</textarea>'
+   +'<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="fbwa">📱 Per WhatsApp</button><button class="btn sm ghost" data-act="fbmail">✉️ Per E-Mail</button></div>'
+   +'<p class="meta" style="margin:8px 0 0">Es öffnet sich WhatsApp oder dein E-Mail-Programm mit dem fertigen Text'+(FBMAIL||FBWA?'.':'. Du wählst dort selbst, an wen es geht.')+'</p></div>';
+  return h}
 function vSettings(){var ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+'<h2>⚙️ Einstellungen</h2>';
   if(setMsg)h+='<div class="msg" role="status">'+esc(setMsg)+'</div>';
+  h+='<div class="panel" id="savep"><h3>💾 Spielstand sichern'+tip("save")+'</h3><p class="meta" style="margin:0 0 6px">Sichere deinen Spielstand als Datei. Zum Umziehen aufs Tablet oder ein neues Handy schickst du die Datei an dich selbst und tippst dort auf „Datei laden“.</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-act="fexp">💾 Als Datei sichern</button>'+(canShareFile()?'<button class="btn sm ghost" data-act="fshare">📤 Teilen</button>':'')+'<label class="btn sm ghost" style="cursor:pointer">📂 Datei laden<input type="file" id="fimp" accept=".json,application/json" hidden></label></div></div>';
   h+='<div class="panel"><h3>Edition</h3><div class="seg">'+[["norm","Normal"],["xmas","Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(ed===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p class="meta" style="margin:6px 0 0">Die Edition ändert Farben und einige Begriffe. Regeln und Spielstand bleiben gleich.</p></div>';
   h+='<div class="panel"><h3>Design</h3><div class="seg">'+[["dark","🌙 Dunkel"],["light","☀️ Hell"]].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(themeGet()===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p class="meta" style="margin:6px 0 0">Dunkel schont abends die Augen, Hell ist bei Sonne besser lesbar.</p></div>';
   h+='<div class="panel"><h3>Job-Sicherheit'+tip("nofire")+'</h3><button class="btn ghost" data-act="nofire" aria-pressed="'+!!S.nofire+'" style="text-align:left">'+(S.nofire?'☑':'☐')+' Keine Entlassung</button><p class="meta" style="margin:6px 0 0">'+(S.nofire?'An: Das Vertrauen des Vorstands sinkt nie unter 20 %. Du kannst nicht entlassen werden.':'Aus: Fällt das Vertrauen des Vorstands auf 0 %, wirst du entlassen.')+'</p></div>';
   h+='<div class="panel"><h3>Grafik</h3><div class="seg">'+[["lo","Niedrig"],["mid","Mittel"],["hi","Hoch"]].map(function(x){return '<button data-act="gfx" data-v="'+x[0]+'" aria-pressed="'+(gfx()===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p class="meta" style="margin:6px 0 0">'+({lo:"Schlicht und sparsam für ältere Handys: ohne Zuschauer, Spiegelungen, Kufenspuren und Effekte, Spieler springen ohne Gleiten.",mid:"Alles außer Eisspray und Konfetti.",hi:"Alle Effekte: Spiegelungen, Kufenspuren, Zuschauer, Eisspray, Schussspuren und Konfetti beim Tor."})[gfx()]+' Das Spielfeld wird in allen Stufen in voller Bildschirmschärfe gezeichnet. Die Einstellung gilt nur für dieses Gerät.</p></div>';
   h+='<div class="panel"><h3>Spielstände</h3>'+[0,1,2,3,4].map(function(i){var o=sl[i];return '<div class="mk" style="grid-template-columns:minmax(0,1fr) auto"><span class="nn">Platz '+(i+1)+'<small>'+(o?esc(o.n):'leer')+'</small></span><span class="row" style="flex-wrap:nowrap;gap:4px"><button class="btn sm" data-act="slsave" data-n="'+i+'">Sichern</button><button class="btn sm ghost" data-act="slload" data-n="'+i+'"'+(o?'':' disabled')+'>Laden</button><button class="btn sm ghost" data-act="sldel" data-n="'+i+'"'+(o?'':' disabled')+' aria-label="Platz '+(i+1)+' löschen">✕</button></span></div>'}).join("")+'<p class="meta" style="margin:6px 0 0">Das Spiel speichert außerdem nach jeder Aktion automatisch in diesem Browser.</p></div>';
-  h+='<div class="panel"><h3>Spielstand als Datei</h3><p class="meta" style="margin:0 0 6px">Sichere deinen Spielstand als Datei auf dem Gerät und lade ihn später wieder.</p><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn sm" data-act="fexp">💾 Als Datei sichern</button><label class="btn sm ghost" style="cursor:pointer">📂 Datei laden<input type="file" id="fimp" accept=".json,application/json" hidden></label></div></div>';
   h+='<div class="panel"><h3>Code für ein anderes Gerät</h3><p class="meta" style="margin:0">Erzeuge einen Code, kopiere ihn und füge ihn auf dem anderen Gerät hier ein.</p><button class="btn ghost" data-act="codegen">Code erzeugen</button>'+(codeOut?'<textarea class="inp" id="codeout" readonly style="margin-top:8px">'+esc(codeOut)+'</textarea><button class="btn ghost" data-act="codecopy">Code kopieren</button>':'')+'<label class="meta" for="codein" style="display:block;margin-top:10px">Code einfügen</label><textarea class="inp" id="codein" placeholder="BULLY1:…"></textarea><button class="btn ghost" data-act="codeload">Spielstand aus Code laden</button></div>';
   h+='<div class="panel"><h3>Echte Namen (privat)</h3><button class="btn ghost" data-act="realtog">'+(realOn()?'☑':'☐')+' Echte Team- und Liganamen und eigene Wappen zeigen</button><p class="meta" style="margin:6px 0 0">'+(lgv()===1?'Dieser Spielstand stammt aus Version 1 und hat nur erfundene Ligen. Echte Namen gibt es in einem neuen Spiel mit NHL und DEL.':'Standard sind erfundene Comic-Namen. Die Einstellung gilt nur auf diesem Gerät. Echte Logos sind nicht im Spiel, du kannst aber unten eigene Bilder hochladen.')+'</p></div>';
   var ct=crestTgt==null?S.club:crestTgt;
@@ -1817,9 +1833,9 @@ function edTxt(t){var L=ED[(S&&S.ed)||edGet()]||[];L.forEach(function(r){t=t.rep
 function edNode(root){var ed=(S&&S.ed)||edGet();document.documentElement.setAttribute("data-ed",ed);var L=ED[ed]||[];if(!L.length||!root)return;
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA")continue;var t=n.nodeValue,u=edTxt(t);if(u!==t)n.nodeValue=u}}
 /* ===== Navigation ===== */
-var NAV={home:[["home","Home","🏠"]],kader:[["office","Büro","💼"],["squad","Kader","👥"],["youth","Nachwuchs","🌱"]],spiel:[["match","Spieltag","🏒"],["po","Playoffs","🏆"],["eu","Europa\u00ADpokal","🌍"]],tabelle:[["table","Tabelle","📊"],["scorer","Scorer","🎯"],["stats","Statistik","📈"]],markt:[["tm","Transfer­markt","🤝"],["shop","Shop","🛒"]],extra:[["set","Einstellungen","⚙️"]]};
+var NAV={home:[["home","Home","🏠"]],kader:[["office","Büro","💼"],["squad","Kader","👥"],["youth","Nachwuchs","🌱"]],spiel:[["match","Spieltag","🏒"],["po","Playoffs","🏆"],["eu","Europa\u00ADpokal","🌍"]],tabelle:[["table","Tabelle","📊"],["scorer","Scorer","🎯"],["stats","Statistik","📈"]],markt:[["tm","Transfer­markt","🤝"],["shop","Shop","🛒"]],extra:[["set","Einstellungen","⚙️"],["fb","Feedback","💬"]]};
 var NAVD={kader:"squad"},NAVG={},navLast={};Object.keys(NAV).forEach(function(g){NAV[g].forEach(function(x){NAVG[x[0]]=g})});
-var VIEWS=["home","office","squad","youth","match","po","eu","table","scorer","pim","stats","tm","shop","set"];
+var VIEWS=["home","office","squad","youth","match","po","eu","table","scorer","pim","stats","tm","shop","set","fb"];
 function snavUsed(){try{return localStorage.getItem(SNAVK)==="1"}catch(e){return true}}
 function sqAlert(){return !!(S.ln&&lnIds(S.ln).map(Q).filter(function(p){return p&&(p.inj||p.e<50)}).length)}
 function ofAlert(){return !!(S.offers&&S.offers.length)||((S.md>=Math.floor(MDN/2)||!!S.po)&&roster(S.club).some(function(p){return p.ct<=1}))}
@@ -1958,7 +1974,7 @@ function render(){tipPaint();
   document.getElementById("sub").innerHTML=sub;
   document.getElementById("mgh").innerHTML=mgSvg(S.mg,40);
   document.getElementById("ptsl").innerHTML=puckIc(20);document.getElementById("pts").textContent=S.pk;
-  var F={home:vHome,office:vOffice,squad:vSquad,youth:vYouth,match:vMatch,po:vPo,eu:vEu,table:vTable,scorer:vScorer,pim:vPim,stats:vStats,tm:vTm,shop:vShop,set:vSettings};
+  var F={home:vHome,office:vOffice,squad:vSquad,youth:vYouth,match:vMatch,po:vPo,eu:vEu,table:vTable,scorer:vScorer,pim:vPim,stats:vStats,tm:vTm,shop:vShop,set:vSettings,fb:vFb};
   var ac=accent();if(ac)document.documentElement.style.setProperty("--club",ac);else document.documentElement.style.removeProperty("--club");
   VIEWS.forEach(function(v){var el=document.getElementById("v-"+v);if(v===tab){el.innerHTML=hintHtml(v)+F[v]();el.hidden=false;if(lastAnimTab!==tab){lastAnimTab=tab;el.classList.remove("vin");void el.offsetWidth;el.classList.add("vin");clearTimeout(render.at);render.at=setTimeout(function(){el.classList.remove("vin")},520)}}else{el.hidden=true;el.innerHTML=""}});
   document.body.classList.toggle("lv",tab==="match"&&!!live);
@@ -2016,6 +2032,11 @@ document.addEventListener("click",function(e){
   case "daily":if(S.daily&&S.daily.d===dkey(0))break;var dn=dailyNext(),dr=DAILY[dn-1];if(dr[0]==="pk")S.pk+=dr[1];else S.inv[dr[0]]=(S.inv[dr[0]]||0)+dr[1];S.daily={d:dkey(0),n:dn};if(dn===7)ach("daily7");toast("🎁 "+dr[2]+" eingesammelt! Morgen gibt es mehr.");break;
   case "qsim":if(live||S.fired)break;simToEvent();break;
   case "tzup":var tl=(S.tz||0)+1;if(tl<=5&&S.pk>=TZC[tl]){S.pk-=TZC[tl];S.tz=tl;news("🏋️ Trainingszentrum auf Stufe "+tl+" ausgebaut.","a");toast("Trainingszentrum Stufe "+tl+"!");if(tl===5)ach("tz5")}break;
+  case "savego":go("set");return;
+  case "fshare":try{var sf=new File([JSON.stringify(S)],"bully-manager-"+tshort(S.club).toLowerCase()+"-saison-"+(S.yr+1)+".json",{type:"application/json"});navigator.share({files:[sf],title:"Bully-Manager Spielstand"}).then(function(){setMsg="Spielstand geteilt.";render()},function(){})}catch(x){setMsg="Teilen klappt hier nicht. Nutze „Als Datei sichern“."}break;
+  case "fbk":var ft=document.getElementById("fbt");if(ft)fbDraft=ft.value;fbK=+t.dataset.v;break;
+  case "fbwa":var wt=fbText();window.open("https://wa.me/"+FBWA+"?text="+encodeURIComponent(wt),"_blank");fbMsg="Danke! WhatsApp wurde geöffnet.";break;
+  case "fbmail":var mt=fbText();location.href="mailto:"+FBMAIL+"?subject="+encodeURIComponent("Bully-Manager Feedback: "+FBK[fbK][1])+"&body="+encodeURIComponent(mt);fbMsg="Danke! Dein E-Mail-Programm wurde geöffnet.";break;
   case "hmore":homeMore=!homeMore;break;
   case "nwall":nwAll=!nwAll;break;
   case "theme":try{localStorage.setItem(THK,t.dataset.v)}catch(x){}break;
