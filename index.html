@@ -1128,6 +1128,10 @@ function euFix(){var e=S&&S.eu;if(!e||e.og||lgv()!==3||!e.grp)return;var ig={};e
   e.og=[pool.slice(0,4),pool.slice(4,8),pool.slice(8,12)];e.og.forEach(function(G){G.forEach(function(t){e.tb[t]={t:t,gp:0,w:0,ow:0,ol:0,l:0,gf:0,ga:0}})});
   var n=Math.min(6,e.st==="grp"?e.r:6),rr0=e.r;for(var r=0;r<n;r++){e.r=r;e.og.forEach(function(G){RND4[r].forEach(function(x){var q=quickGame(G[x[0]],G[x[1]],true);euRec(q);e.res.pop()})})}e.r=rr0;save()}
 function euTableOf(G){var e=S.eu;return G.map(function(t){return e.tb[t]}).sort(function(a,b){return pts(b)-pts(a)||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf})}
+var euGi=0;
+function euGroupPanel(){var e=S.eu,og=e.og||[],n=og.length+1;if(euGi>=n)euGi=0;var mine=euGi===0,T=mine?euTable():euTableOf(og[euGi-1]),cut=mine?1:0;
+  var nav=n>1?'<div class="row" style="flex-wrap:nowrap;align-items:center;justify-content:space-between;margin:0 0 4px"><button class="btn sm ghost" data-act="eugi" data-v="'+((euGi+n-1)%n)+'" aria-label="Vorherige Gruppe" style="min-width:48px">‹</button><h3 style="margin:0;text-align:center;flex:1">Gruppe '+"ABCD".charAt(euGi)+(mine?' (deine)':'')+'<small class="meta" style="display:block;font-weight:600">'+(euGi+1)+' von '+n+'</small></h3><button class="btn sm ghost" data-act="eugi" data-v="'+((euGi+1)%n)+'" aria-label="Nächste Gruppe" style="min-width:48px">›</button></div>':'<h3 style="padding:4px">Gruppe</h3>';
+  return '<div class="panel" style="padding:8px">'+nav+'<table class="tbl"><thead><tr><th>#</th><th class="nm">Team</th><th>Sp</th><th>S</th><th class="hide-s">OTS</th><th class="hide-s">OTN</th><th>N</th><th>Diff</th><th>Pkt</th></tr></thead><tbody>'+T.map(function(r,i){return '<tr class="'+(r.t===S.club?'me ':'')+(i===cut?'cut':'')+'"><td>'+(i+1)+'</td><td class="nm">'+tnm(r.t)+'</td><td>'+r.gp+'</td><td>'+r.w+'</td><td class="hide-s">'+r.ow+'</td><td class="hide-s">'+r.ol+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga>0?'+':'')+(r.gf-r.ga)+'</td><td><b>'+pts(r)+'</b></td></tr>'}).join("")+'</tbody></table>'+(n>1?'<p class="meta" style="margin:6px 4px 0">'+(mine?'Die besten 2 kommen ins Halbfinale.':'Der Gruppensieger kann dein Gegner in Halbfinale oder Finale werden.')+'</p>':'')+'</div>'}
 function euOtherHtml(){var e=S.eu;if(!e||!e.og)return "";return e.og.map(function(G,k){return '<div class="panel" style="padding:8px"><h3 style="padding:4px">Gruppe '+"BCD".charAt(k)+'</h3><table class="tbl"><thead><tr><th>#</th><th class="nm">Team</th><th>Sp</th><th>S</th><th class="hide-s">OTS</th><th class="hide-s">OTN</th><th>N</th><th>Diff</th><th>Pkt</th></tr></thead><tbody>'+euTableOf(G).map(function(r,i){return '<tr class="'+(i===0?'cut':'')+'"><td>'+(i+1)+'</td><td class="nm">'+tnm(r.t)+'</td><td>'+r.gp+'</td><td>'+r.w+'</td><td class="hide-s">'+r.ow+'</td><td class="hide-s">'+r.ol+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga>0?'+':'')+(r.gf-r.ga)+'</td><td><b>'+pts(r)+'</b></td></tr>'}).join("")+'</tbody></table></div>'}).join("")+'<p class="meta">Die Sieger der Gruppen B, C und D spielen um die Plätze im Halbfinale und Finale gegen die Besten aus deiner Gruppe.</p>'}
 function euTable(){var e=S.eu;return e.grp.map(function(t){return e.tb[t]}).sort(function(a,b){return pts(b)-pts(a)||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf})}
 function euResult(r){var e=S.eu,won=(r.h===S.club)?r.gh>r.ga:r.ga>r.gh;
@@ -1815,15 +1819,13 @@ function vEu(){var h='<h2>🌍 '+esc(euName())+tip("eu")+'</h2>';
   if(euDue()&&!live)h+='<button class="btn" data-tab="match" style="margin:0 0 12px">Zum Europapokal-Spiel</button>';
   var st={grp:"Gruppenphase",sf:"Halbfinale",f:"Finale",out:"Ausgeschieden",done:"Beendet"}[e.st];
   h+='<div class="panel" style="border-color:#4DA3FF;background:linear-gradient(160deg,#16365c,#0b1a2e)"><div class="kv"><span>Stand</span><b>'+st+'</b></div>'+(e.champ!=null?'<div style="text-align:center">'+euCup(e.champ===S.club?"win":"")+'</div><div class="kv"><span>Sieger</span><b>🏆 '+esc(tname(e.champ))+'</b></div>':'')+(e.st==="grp"?'<div class="kv"><span>Nächstes Gruppenspiel</span><b>vor Spieltag '+(EU_MD[e.r]+1)+'</b></div>':e.st==="sf"||e.st==="f"?'<div class="kv"><span>'+st+' gegen</span><b>'+esc(tname(e.st==="sf"?e.ko[0]:e.ko[1]))+'</b></div>':'')+'</div>';
-  h+='<div class="panel" style="padding:8px"><h3 style="padding:4px">'+(S.eu&&S.eu.og?'Gruppe A (deine)':'Gruppe')+'</h3><table class="tbl"><thead><tr><th>#</th><th class="nm">Team</th><th>Sp</th><th>S</th><th class="hide-s">OTS</th><th class="hide-s">OTN</th><th>N</th><th>Diff</th><th>Pkt</th></tr></thead><tbody>'
-   +euTable().map(function(r,i){return '<tr class="'+(r.t===S.club?'me ':'')+(i===1?'cut':'')+'"><td>'+(i+1)+'</td><td class="nm">'+tnm(r.t)+'</td><td>'+r.gp+'</td><td>'+r.w+'</td><td class="hide-s">'+r.ow+'</td><td class="hide-s">'+r.ol+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga>0?'+':'')+(r.gf-r.ga)+'</td><td><b>'+pts(r)+'</b></td></tr>'}).join("")+'</tbody></table></div>'+euOtherHtml();
+  h+=euGroupPanel();
   if(e.res.length)h+='<div class="panel"><h3>Ergebnisse</h3>'+e.res.slice().reverse().map(function(r){var me=r.h===S.club||r.a===S.club;return '<div class="kv"'+(me?' style="font-weight:700"':'')+'><span style="color:var(--ink);min-width:0">'+(typeof r.r==="string"?(r.r==="sf"?"HF":"F"):"G"+(r.r+1))+' · '+tcr(r.h)+' – '+tcr(r.a)+'</span><b>'+r.gh+':'+r.ga+(r.ot===1?' n.V.':r.ot===2?' n.P.':'')+'</b></div>'}).join("")+'</div>';
   return h}
 /* ===== Tabellen ===== */
 function lgSel(){var l=tblLg==null?lgOf(S.club):tblLg;return '<div class="seg" style="margin-bottom:10px">'+LGS.map(function(L,i){if(L.euro)return "";return '<button data-act="tlg" data-l="'+i+'" aria-pressed="'+(i===l)+'">'+esc(lgName(i))+'</button>'}).join("")+(lgv()===3?'<button data-act="tlg" data-l="eu" aria-pressed="'+(tblLg==="eu")+'">🌍 Europa</button>':'')+'</div>'}
 function curLg(){return tblLg==null||tblLg==="eu"?lgOf(S.club):tblLg}
-function euGrpHtml(){var e=S.eu;return '<div class="panel" style="padding:8px"><h3 style="padding:4px">'+(S.eu&&S.eu.og?'Gruppe A (deine)':'Gruppe')+'</h3><table class="tbl"><thead><tr><th>#</th><th class="nm">Team</th><th>Sp</th><th>S</th><th class="hide-s">OTS</th><th class="hide-s">OTN</th><th>N</th><th>Diff</th><th>Pkt</th></tr></thead><tbody>'
-   +euTable().map(function(r,i){return '<tr class="'+(r.t===S.club?'me ':'')+(i===1?'cut':'')+'"><td>'+(i+1)+'</td><td class="nm">'+tnm(r.t)+'</td><td>'+r.gp+'</td><td>'+r.w+'</td><td class="hide-s">'+r.ow+'</td><td class="hide-s">'+r.ol+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga>0?'+':'')+(r.gf-r.ga)+'</td><td><b>'+pts(r)+'</b></td></tr>'}).join("")+'</tbody></table></div>'+euOtherHtml()
+function euGrpHtml(){var e=S.eu;return euGroupPanel()
    +(e.res.length?'<div class="panel"><h3>Ergebnisse</h3>'+e.res.slice().reverse().map(function(r){var me=r.h===S.club||r.a===S.club;return '<div class="kv"'+(me?' style="font-weight:700"':'')+'><span style="color:var(--ink);min-width:0">'+(typeof r.r==="string"?(r.r==="sf"?"HF":"F"):"G"+(r.r+1))+' · '+tcr(r.h)+' – '+tcr(r.a)+'</span><b>'+r.gh+':'+r.ga+(r.ot===1?' n.V.':r.ot===2?' n.P.':'')+'</b></div>'}).join("")+'</div>':'')}
 function euPs(r){var e=S.eu;if(!e||!r)return;var P=e.ps||(e.ps={});function g(id){return P[id]||(P[id]={g:0,a:0,gp:0,sv:0,sa:0})}
   if(r.ids)r.ids.h.concat(r.ids.a).forEach(function(id){var p=Q(id);if(p&&p.p!=="G")g(id).gp++});
@@ -1832,7 +1834,7 @@ function euPs(r){var e=S.eu;if(!e||!r)return;var P=e.ps||(e.ps={});function g(id
 function euPl(){var P=(S.eu&&S.eu.ps)||{};return Object.keys(P).map(function(id){var p=Q(+id);return p?{p:p,x:P[id]}:null}).filter(Boolean)}
 function euTbl(k){var e=S.eu,h=lgSel()+'<h2>🌍 '+esc(euName())+' · '+(k==="t"?"Tabelle":k==="s"?"Scorer":"Statistik")+'</h2>';
   if(!e)return h+'<div class="panel"><p style="margin:0">'+(lgOf(S.club)!==1?'Nur Teams aus der Deutschen Eisliga spielen im Europapokal.':'Dein Team spielt diese Saison nicht im Europapokal. Werde in der Hauptrunde Vierter oder besser, dann bist du nächste Saison dabei.')+'</p></div>';
-  if(k==="t")return h+euGrpHtml()+'<p class="meta">Die besten 2 der Gruppe (über der Linie) kommen ins Halbfinale.</p>';
+  if(k==="t")return h+euGrpHtml()+'';
   if(k==="s"){var L=euPl().filter(function(o){return o.p.p!=="G"&&o.x.g+o.x.a>0}).sort(function(a,b){return(b.x.g+b.x.a)-(a.x.g+a.x.a)||b.x.g-a.x.g}).slice(0,25);
     if(!L.length)return h+'<p class="meta">Noch keine Tore im Europapokal.</p>';
     return h+'<div class="panel" style="padding:8px"><table class="tbl"><thead><tr><th>#</th><th class="nm">Spieler</th><th>Sp</th><th>T</th><th>V</th><th>Pkt</th></tr></thead><tbody>'+L.map(function(o,i){var p=o.p,x=o.x;return '<tr'+(p.t===S.club?' class="me"':'')+'><td>'+(i+1)+'</td><td class="nm">'+esc(p.n)+' <small>'+tcr(p.t)+'</small></td><td>'+x.gp+'</td><td>'+x.g+'</td><td>'+x.a+'</td><td><b>'+(x.g+x.a)+'</b></td></tr>'}).join("")+'</tbody></table></div><p class="meta">Nur Spiele im Europapokal, Gruppe und K.-o.-Runde.</p>'}
@@ -1887,7 +1889,7 @@ function vShop(){var h=balHtml()+'<h2>🛒 Shop</h2>';if(shopMsg)h+='<div class=
   return h}
 /* ===== Einstellungen ===== */
 function canShareFile(){try{return !!(navigator.canShare&&window.File&&navigator.canShare({files:[new File(["{}"],"t.json",{type:"application/json"})]}))}catch(e){return false}}
-var APPV="48",FBMAIL="",FBWA="",fbK=0,fbMsg="",fbDraft="";
+var APPV="49",FBMAIL="",FBWA="",fbK=0,fbMsg="",fbDraft="";
 var FBK=[["🐞","Fehler"],["💡","Wunsch"],["👍","Lob"]];
 function fbText(){var el=document.getElementById("fbt"),t=el?el.value.trim():"";fbDraft=t;var ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?"iPhone/iPad":/Android/.test(ua)?"Android":"PC";
   return "Bully-Manager Feedback: "+FBK[fbK][0]+" "+FBK[fbK][1]+"\n\n"+(t||"(kein Text)")+"\n\n— Version "+APPV+" · "+(S&&S.club!=null?tname(S.club)+" · Saison "+(S.yr+1)+" · Spieltag "+Math.min(S.md+1,MDN):"kein Spielstand")+" · "+dev}
@@ -2135,6 +2137,7 @@ document.addEventListener("click",function(e){
   case "kitp":kitOf()[kitSide].pat=+t.dataset.v;break;
   case "kitreset":S.kit=null;kitOf();toast("Vereinsfarben wiederhergestellt.");break;
   case "hlx":S.hl=null;break;
+  case "eugi":euGi=+t.dataset.v;break;
   case "hlt":hlOpen=!hlOpen;break;
   case "offask":offAsk=+t.dataset.t;break;
   case "offno":offAsk=null;break;
