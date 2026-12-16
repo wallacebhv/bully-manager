@@ -1123,6 +1123,10 @@ function euDue(){var e=S&&S.eu;if(!e||S.md>=MDN)return false;if(e.st==="grp")ret
 function euGame(){var e=S.eu;if(e.st==="grp"){var p=euPairs(e.r).filter(function(x){return x[0]===S.club||x[1]===S.club})[0];return{h:p[0],a:p[1],po:false,eu:true,lb:euName()+" · Gruppenspiel "+(e.r+1)+" von 6"}}
   return{h:S.club,a:e.st==="sf"?e.ko[0]:e.ko[1],po:false,eu:true,lb:euName()+" · "+(e.st==="sf"?"Halbfinale":"Finale")}}
 function euRec(r){var A=S.eu.tb[r.h],B=S.eu.tb[r.a];if(!A||!B)return;euPs(r);A.gp++;B.gp++;A.gf+=r.gh;A.ga+=r.ga;B.gf+=r.ga;B.ga+=r.gh;var hw=r.gh>r.ga;if(r.ot){if(hw){A.ow++;B.ol++}else{B.ow++;A.ol++}}else{if(hw){A.w++;B.l++}else{B.w++;A.l++}}S.eu.res.push({r:S.eu.r,h:r.h,a:r.a,gh:r.gh,ga:r.ga,ot:r.ot})}
+function euFix(){var e=S&&S.eu;if(!e||e.og||lgv()!==3||!e.grp)return;var ig={};e.grp.forEach(function(t){ig[t]=1});
+  var pool=tids(2).filter(function(t){return !ig[t]}).sort(function(){return Math.random()-.5});if(pool.length<12)return;
+  e.og=[pool.slice(0,4),pool.slice(4,8),pool.slice(8,12)];e.og.forEach(function(G){G.forEach(function(t){e.tb[t]={t:t,gp:0,w:0,ow:0,ol:0,l:0,gf:0,ga:0}})});
+  var n=Math.min(6,e.st==="grp"?e.r:6),rr0=e.r;for(var r=0;r<n;r++){e.r=r;e.og.forEach(function(G){RND4[r].forEach(function(x){var q=quickGame(G[x[0]],G[x[1]],true);euRec(q);e.res.pop()})})}e.r=rr0;save()}
 function euTableOf(G){var e=S.eu;return G.map(function(t){return e.tb[t]}).sort(function(a,b){return pts(b)-pts(a)||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf})}
 function euOtherHtml(){var e=S.eu;if(!e||!e.og)return "";return e.og.map(function(G,k){return '<div class="panel" style="padding:8px"><h3 style="padding:4px">Gruppe '+"BCD".charAt(k)+'</h3><table class="tbl"><thead><tr><th>#</th><th class="nm">Team</th><th>Sp</th><th>S</th><th class="hide-s">OTS</th><th class="hide-s">OTN</th><th>N</th><th>Diff</th><th>Pkt</th></tr></thead><tbody>'+euTableOf(G).map(function(r,i){return '<tr class="'+(i===0?'cut':'')+'"><td>'+(i+1)+'</td><td class="nm">'+tnm(r.t)+'</td><td>'+r.gp+'</td><td>'+r.w+'</td><td class="hide-s">'+r.ow+'</td><td class="hide-s">'+r.ol+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga>0?'+':'')+(r.gf-r.ga)+'</td><td><b>'+pts(r)+'</b></td></tr>'}).join("")+'</tbody></table></div>'}).join("")+'<p class="meta">Die Sieger der Gruppen B, C und D spielen um die Plätze im Halbfinale und Finale gegen die Besten aus deiner Gruppe.</p>'}
 function euTable(){var e=S.eu;return e.grp.map(function(t){return e.tb[t]}).sort(function(a,b){return pts(b)-pts(a)||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf})}
@@ -1883,7 +1887,7 @@ function vShop(){var h=balHtml()+'<h2>🛒 Shop</h2>';if(shopMsg)h+='<div class=
   return h}
 /* ===== Einstellungen ===== */
 function canShareFile(){try{return !!(navigator.canShare&&window.File&&navigator.canShare({files:[new File(["{}"],"t.json",{type:"application/json"})]}))}catch(e){return false}}
-var APPV="47",FBMAIL="",FBWA="",fbK=0,fbMsg="",fbDraft="";
+var APPV="48",FBMAIL="",FBWA="",fbK=0,fbMsg="",fbDraft="";
 var FBK=[["🐞","Fehler"],["💡","Wunsch"],["👍","Lob"]];
 function fbText(){var el=document.getElementById("fbt"),t=el?el.value.trim():"";fbDraft=t;var ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?"iPhone/iPad":/Android/.test(ua)?"Android":"PC";
   return "Bully-Manager Feedback: "+FBK[fbK][0]+" "+FBK[fbK][1]+"\n\n"+(t||"(kein Text)")+"\n\n— Version "+APPV+" · "+(S&&S.club!=null?tname(S.club)+" · Saison "+(S.yr+1)+" · Spieltag "+Math.min(S.md+1,MDN):"kein Spielstand")+" · "+dev}
@@ -2042,7 +2046,7 @@ function coachPaint(){var el=document.getElementById("coach"),on=tut>=0&&tut<TUT
   el.innerHTML='<div class="cbx">'+coachSvg(72)+'<div class="bub"><div class="nm2">Coach Frosti · '+(tut+1)+'/'+TUT.length+'</div>'+TUT[tut][1]+'<div class="bt"><button data-act="tutnext">'+(tut===TUT.length-1?'Los geht’s':'Weiter ▸')+'</button><button class="sk" data-act="tutskip">Überspringen</button></div></div></div>';edNode(el)}
 function tutGo(n){tut=n;if(tut>=TUT.length||tut<0){tut=-1;S.tut=99;save();render();return}S.tut=tut;tab=TUT[tut][0];sel=null;pdet=null;save();render();window.scrollTo(0,0)}
 /* ===== Render ===== */
-function render(){tipPaint();
+function render(){tipPaint();try{euFix()}catch(x){}
   if(S&&S.club!=null)setLgs();
   document.documentElement.setAttribute("data-ed",(S&&S.ed)||edGet());document.documentElement.setAttribute("data-theme",themeGet());
   titlePaint();introPaint();menuPaint();helpPaint();celPaint();
