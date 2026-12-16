@@ -1,5 +1,5 @@
 // Bully-Manager Offline-Speicher. Bei jeder neuen Spielversion VERSION erhöhen.
-const VERSION = 'v47-1';
+const VERSION = 'v48-1';
 const CACHE = 'bully-manager-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
