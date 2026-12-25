@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="de" data-ed="norm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bully-Manager – Version 82</title>
+<title>Bully-Manager – Version 83</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#08131F">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -1707,23 +1707,35 @@ main .set75 .cam61 button{flex:1;min-height:44px;border-radius:11px;font:700 14p
 main .set75 .cam61 button[aria-pressed=true]{background:var(--hl);border-color:var(--grass)}
 main .inp,main select.inp{min-height:46px;border-radius:11px;border:1px solid var(--btnb82);font-family:var(--body)}
 @media(max-width:340px){.snav button{font-size:11.5px}}
+
+/* ===== Version 83 · Kader offen und kompakt ===== */
+main #v-squad .rows81{gap:8px;margin-bottom:8px}
+main #v-squad .line83,main #v-squad .bench83{margin:0;padding:8px 9px 9px}
+main #v-squad .bench83{margin-top:8px}
+.lineH83{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 6px}
+main #v-squad .lineH83 h3,main #v-squad .bench83 h3{margin:0;font:400 14px/1.2 var(--display)}
+main #v-squad .bench83 h3{margin:0 2px 6px}
+main .lineH83 .rowA81{padding:4px 7px;font-size:12px}
+#v-squad .lnr.one81{gap:6px!important}
+#v-squad .slotWrap72 .status64{min-height:78px!important;padding:5px 6px 9px!important;border-radius:11px}
+@media(min-width:760px){#v-squad .line83{padding:10px 12px 12px}#v-squad .slotWrap72 .status64{min-height:84px!important}}
 </style></head><body><!-- ===== Wallace Simulations: Start-Intro (Baustein) =====
      Einbau: Diesen ganzen Block direkt nach dem öffnenden <body>-Tag einfügen.
      Eigenständig: eigene Klassennamen (ws-...), braucht keine anderen Dateien.
      Verhalten: Logo erscheint beim Start ca. 1,9 s, Tippen/Klicken/Enter/Esc überspringt. -->
 <style>
-.ws-splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#23262b,#0b0c0e 70%);color:#f2f2ee;cursor:pointer;transition:opacity .45s;-webkit-tap-highlight-color:transparent}
+.ws-splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#1b4f78,#112031 58%,#08131f 100%);color:#f2f2ee;cursor:pointer;transition:opacity .45s;-webkit-tap-highlight-color:transparent}
 .ws-splash.ws-out{opacity:0;pointer-events:none}
 .ws-splash[hidden]{display:none}
 .ws-splash svg{width:min(34vw,140px);height:auto;animation:ws-pop .8s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 10px 30px rgba(255,180,30,.25))}
 .ws-splash b{font:900 clamp(22px,6vw,34px)/1 "Titillium Web",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:6px;animation:ws-fu .6s .35s both;padding-left:.3em}
 .ws-splash b span{font:700 clamp(11px,3vw,14px) "Titillium Web",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.55em;color:#ffd21f;padding-left:.55em}
-.ws-splash small{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));color:#6c7781;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;animation:ws-fu .5s .9s both}
+.ws-splash small{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));color:#a9c3d6;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;animation:ws-fu .5s .9s both}
 @keyframes ws-pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
 @keyframes ws-fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ws-splash svg,.ws-splash b,.ws-splash small{animation:none}}
 </style>
-<div id="ws-splash" class="ws-splash" role="button" tabindex="0" aria-label="Wallace Simulations, tippen zum Überspringen"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ws-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd21f"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs><rect x="6" y="6" width="108" height="108" rx="26" fill="#14161a" stroke="url(#ws-g)" stroke-width="5"/><path d="M24 36l14 50 12-34 10 34 12-34 10 34 14-50" fill="none" stroke="url(#ws-g)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 98h30M56 98h22M86 98h16" stroke="#ffd21f" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg><b>WALLACE<span>SIMULATIONS</span></b><small>Tippen zum Überspringen</small></div>
+<div id="ws-splash" class="ws-splash" role="button" tabindex="0" aria-label="Wallace Simulations, tippen zum Überspringen"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ws-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd21f"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs><rect x="6" y="6" width="108" height="108" rx="26" fill="#0b1c2d" stroke="url(#ws-g)" stroke-width="5"/><path d="M24 36l14 50 12-34 10 34 12-34 10 34 14-50" fill="none" stroke="url(#ws-g)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 98h30M56 98h22M86 98h16" stroke="#ffd21f" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg><b>WALLACE<span>SIMULATIONS</span></b><small>Tippen zum Überspringen</small></div>
 <script>
 (function(){var sp=document.getElementById("ws-splash");if(!sp)return;var done=false;
  function hide(){if(done)return;done=true;sp.classList.add("ws-out");setTimeout(function(){sp.hidden=true},500)}
@@ -3351,10 +3363,9 @@ function shopOverview69(){
 var exAll81=false;
 function foldReset81(v){exAll81=false;Object.keys(folds64).forEach(function(k){if(k.indexOf("v-"+v+"|")===0)delete folds64[k]})}
 function warnP81(p){return p.inj||p.e<50}
-// Eine Reihe als Zeile: Nummer, Namen und Durchschnitt. Antippen zeigt die Karten.
-function rowFold81(key,num,title,ids,avg,body){
-  var ps=ids.map(Q).filter(Boolean);
-  return '<details class="fold63 compactFold70 rowF81" data-fold70="'+key+'"><summary><span class="rowN81" aria-hidden="true">'+num+'</span><span class="rowT81"><b>'+title+'</b><small>'+ps.map(function(p){return '<span'+(warnP81(p)?' class="no"':'')+'>'+(p.inj?'🚑 ':p.e<50?'😮‍💨 ':'')+esc(p.n.split(" ").slice(-1)[0])+'</span>'}).join(", ")+'</small></span><span class="rowA81">Ø '+avg+'</span><span class="foldArrow70" aria-hidden="true">⌄</span></summary><div class="foldBody63">'+body+'</div></details>'}
+// Eine Reihe: Name, Durchschnitt und alle Karten sofort sichtbar.
+function rowOpen83(key,title,avg,body){
+  return '<section class="panel line83" data-line="'+key+'"><div class="lineH83"><h3>'+title+'</h3><span class="rowA81">Ø '+avg+'</span></div>'+body+'</section>'}
 function listFold81(key,title,list,act){
   var bad=list.filter(warnP81).length,avg=list.length?Math.round(list.reduce(function(a,p){return a+p.s},0)/list.length):0;
   return fold70(key,title+" ("+list.length+")",(list.length?"Stärke Ø "+avg:"Hier sind alle eingeteilt.")+(bad?" · "+bad+" müde oder verletzt":""),list.length?'<div class="res">'+list.map(function(p){return prHtml(p,act)}).join("")+'</div>':'<p class="meta" style="margin:0">Hier sind alle eingeteilt.</p>',false)}
@@ -3365,18 +3376,17 @@ function vSquad(){
   if(sqv!==2)h+='<div class="auto81"><button class="btn sm" data-act="auto">'+(coLv()?'🧑‍🏫 Co-Trainer stellt auf':'Automatisch aufstellen')+'</button>'+(sel?'<button class="btn sm ghost" data-act="selx">Auswahl aufheben</button>':sqv===0?'<button class="btn sm ghost rot81" data-act="rot75" aria-pressed="'+!!S.rot+'"><span>🔄 Rotation</span><i class="sw75'+(S.rot?' on':'')+'" aria-hidden="true"></i></button>'+tip("rot81"):'')+'</div>'+(sqv===0&&S.rot&&S.rotI&&S.rotI.length?'<p class="meta rotI81">Zuletzt geschont: '+S.rotI.map(esc).join(", ")+'</p>':'');
   if(sqv===0){
   h+='<div class="seg lnSeg78" role="group" aria-label="Mannschaftsteil">'+[["f","Sturm"],["d","Abwehr"],["g","Tor"]].map(function(x){return '<button data-act="ln78" data-v="'+x[0]+'" aria-pressed="'+(sqLn78===x[0])+'">'+x[1]+(lnWarn78(x[0])?' <i class="lnW78" title="Müde oder verletzt" aria-label="Müde oder verletzt"></i>':'')+'</button>'}).join("")+'</div><div class="rows81">';
-  if(sqLn78==="f")h+=[0,1,2,3].map(function(r){return rowFold81("lnf"+r,r+1,(r+1)+". Reihe",S.ln.f[r],rowAvg(S.ln.f[r],"F"),'<div class="lnr one81">'+[0,1,2].map(function(i){return lineupCard64("f",r,i)}).join("")+'</div>')}).join("");
-  if(sqLn78==="d")h+=[0,1,2].map(function(r){return rowFold81("lnd"+r,r+1,(r+1)+". Paar",S.ln.d[r],rowAvg(S.ln.d[r],"D"),'<div class="lnr dp one81">'+[0,1].map(function(i){return lineupCard64("d",r,i)}).join("")+'</div>')}).join("");
+  if(sqLn78==="f")h+=[0,1,2,3].map(function(r){return rowOpen83("lnf"+r,(r+1)+". Reihe",rowAvg(S.ln.f[r],"F"),'<div class="lnr one81">'+[0,1,2].map(function(i){return lineupCard64("f",r,i)}).join("")+'</div>')}).join("");
+  if(sqLn78==="d")h+=[0,1,2].map(function(r){return rowOpen83("lnd"+r,(r+1)+". Paar",rowAvg(S.ln.d[r],"D"),'<div class="lnr dp one81">'+[0,1].map(function(i){return lineupCard64("d",r,i)}).join("")+'</div>')}).join("");
   if(sqLn78==="g")h+='<div class="lnr dp"><span class="lnl">🥅<small>Start</small></span>'+lineupCard64("g",0,0)+lineupCard64("g",0,1)+'</div><p class="meta" style="margin:6px 0 0;font-size:13px">Links der Starter, rechts der Ersatz. Form: '+[0,1].map(function(i){var g=Q(S.ln.g[i]);return g?esc(g.n.split(" ").slice(-1)[0])+' '+formTxt(g):''}).join(" · ")+' '+tip("goalie")+'</p>';
-  h+='<p class="meta lnHint78">'+(sel?'Jetzt den zweiten Platz oder einen Ersatzspieler antippen.':(sqLn78==="g"?'Zwei Karten antippen zum Tauschen · Porträt öffnet das Profil':'Reihe antippen, dann zwei Karten zum Tauschen'))+'</p></div>';
+  h+='<p class="meta lnHint78">'+(sel?'Jetzt den zweiten Platz oder einen Ersatzspieler antippen.':'Zwei Karten antippen zum Tauschen · Porträt öffnet das Profil')+'</p></div>';
   }
-  if(sqv===1)h+='<p class="meta" style="margin:0 0 8px">Einheit öffnen und eine Karte antippen, dann erscheinen die passenden Spieler. '+tip("spez")+'</p>';
-  if(sqv===1)h+='<div class="rows81">'+rowFold81("pp81","⚡","Powerplay",S.spl.pp,rowAvg(S.spl.pp,"F"),'<div class="lnr one81">'+[0,1,2].map(function(i){return lineupCard64("pp",0,i)}).join("")+'</div><div class="lnr dp one81">'+[3,4].map(function(i){return lineupCard64("pp",0,i)}).join("")+'</div>')+rowFold81("pk81","🛡️","Unterzahl",S.spl.pk,rowAvg(S.spl.pk,"D"),'<div class="lnr dp one81">'+[0,1].map(function(i){return lineupCard64("pk",0,i)}).join("")+'</div><div class="lnr dp one81">'+[2,3].map(function(i){return lineupCard64("pk",0,i)}).join("")+'</div>')+'</div>';
+  if(sqv===1)h+='<p class="meta" style="margin:0 0 8px">Karte antippen, dann erscheinen die passenden Spieler. '+tip("spez")+'</p>';
+  if(sqv===1)h+='<div class="rows81">'+rowOpen83("pp81","Powerplay",rowAvg(S.spl.pp,"F"),'<div class="lnr one81">'+[0,1,2].map(function(i){return lineupCard64("pp",0,i)}).join("")+'</div><div class="lnr dp one81">'+[3,4].map(function(i){return lineupCard64("pp",0,i)}).join("")+'</div>')+rowOpen83("pk81","Unterzahl",rowAvg(S.spl.pk,"D"),'<div class="lnr dp one81">'+[0,1].map(function(i){return lineupCard64("pk",0,i)}).join("")+'</div><div class="lnr dp one81">'+[2,3].map(function(i){return lineupCard64("pk",0,i)}).join("")+'</div>')+'</div>';
   if(sqv===1&&sel&&sel.k!=="r"){var sp78=slotPos(sel),sk=roster(S.club).filter(function(p){return p.p===sp78}).sort(function(a,b){return b.s-a.s});h+='<div class="panel"><h3>'+(sp78==="D"?'Verteidiger':'Stürmer')+' wählen</h3><div class="res">'+sk.map(function(p){return prHtml(p,"res",false)}).join("")+'</div></div>'}
   var inL={};lnIds(S.ln).forEach(function(id){inL[id]=1});
   var rs=roster(S.club).filter(function(p){return !inL[p.i]&&p.p===sqLn78.toUpperCase()}).sort(function(a,b){return "GDF".indexOf(a.p)-"GDF".indexOf(b.p)||b.s-a.s});
-  if(sqv===0&&!sel)h+=listFold81("res81","Ersatzspieler",rs,"res");
-  if(sqv===0&&sel)h+='<div class="panel"><h3>Ersatzspieler ('+rs.length+')</h3><div class="res">'+(rs.length?rs.map(function(p){return prHtml(p,"res",sel&&sel.k==="r"&&sel.p===p.i)}).join(""):'<p class="meta">Hier sind alle eingeteilt.</p>')+'</div></div>';
+  if(sqv===0)h+='<div class="panel bench83"><h3>Ersatzspieler ('+rs.length+')</h3><div class="res">'+(rs.length?rs.map(function(p){return prHtml(p,"res",sel&&sel.k==="r"&&sel.p===p.i)}).join(""):'<p class="meta">Hier sind alle eingeteilt.</p>')+'</div></div>';
   var all=squadList63(roster(S.club));
   var grp81=sqPos63==="A"&&sqOrder63==="pos";
   if(sqv===2&&grp81)h+=squadFilter63()+'<div class="rows81">'+[["F","Sturm"],["D","Abwehr"],["G","Tor"]].map(function(x){return listFold81("all81"+x[0],x[1],all.filter(function(p){return p.p===x[0]}),"pinfo")}).join("")+'</div>';
@@ -4573,7 +4583,7 @@ function vFb(){var h=back("setback")+overviewHero69('settings','Feedback','',[])
    +'<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="fbwa">📱 Per WhatsApp</button><button class="btn sm ghost" data-act="fbmail">✉️ Per E-Mail</button></div>'
    +'<p class="meta" style="margin:8px 0 0">Es öffnet sich WhatsApp oder dein E-Mail-Programm mit dem fertigen Text'+(FBMAIL||FBWA?'.':'. Du wählst dort selbst, an wen es geht.')+'</p></div>';
   return h}
-function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+overviewHero69('settings','Einstellungen','Bully-Manager · Version 82',[]);
+function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+overviewHero69('settings','Einstellungen','Bully-Manager · Version 83',[]);
   if(setMsg)h+='<div class="msg" role="status">'+esc(setMsg)+'</div>';
   g75[2]+='<div class="panel" id="savep"><h3>💾 Spielstand sichern'+tip("save")+'</h3><p class="meta" style="margin:0 0 6px">Sichere deinen Spielstand <b>als Datei</b>. Fürs Tablet oder ein neues Handy schickst du sie dir selbst und tippst dort auf <b>„Datei laden“</b>.</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-act="fexp">💾 Als Datei sichern</button>'+(canShareFile()?'<button class="btn sm ghost" data-act="fshare">📤 Teilen</button>':'')+'<label class="btn sm ghost" style="cursor:pointer">📂 Datei laden<input type="file" id="fimp" accept=".json,application/json" hidden></label></div></div>';
   g75[0]+='<div class="panel"><h3>Edition</h3><div class="seg">'+[["norm","Normal"],["xmas","Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(ed===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p class="meta" style="margin:6px 0 0">Die Edition ändert Farben und einige Begriffe. Regeln und Spielstand bleiben gleich.</p></div>';
@@ -4661,7 +4671,7 @@ var ARENA="data:image/webp;base64,UklGRtiMAABXRUJQVlA4IMyMAABwwAKdASqkAesCPtFWo0
 function celPaint(){var el=document.getElementById("cel");if(!el)return;if(!S||!S.cel||titleOn||S.club==null){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;el.innerHTML='<div class="cbox"><img src="'+CELIMG+'" alt="Dein Team feiert mit dem Pokal"><h2>🏆 MEISTER!</h2><p><b>'+esc(tname(S.club))+'</b> holt den Titel! Die Mannschaft feiert mit dem Pokal.</p><p class="meta">+200 Pucks · Der Pokal steht jetzt in deiner Vitrine.</p><button class="btn" data-act="celok">Weiter feiern ›</button></div>'}
 function titlePaint(){document.documentElement.setAttribute("data-theme",themeGet());var el=document.getElementById("title");if(!titleOn){el.hidden=true;el.innerHTML="";return}
-  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 82</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
+  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 83</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
   if(titleView==="load"){var sl=slotsGet();h+='<div class="tbt" style="text-align:left"><h2 style="justify-content:center">Spiel laden</h2>'+(slMsg?'<p class="msg">'+esc(slMsg)+'</p>':'')+(sl.filter(Boolean).length?[0,1,2,3,4].map(function(i){var o=sl[i];return o?'<button class="btn ghost" data-act="tload" data-n="'+i+'">Platz '+(i+1)+': '+esc(o.n)+'</button>':''}).join(""):'<p class="meta" style="text-align:center">Noch keine Spielstände gesichert. Im Spiel sicherst du sie über das Zahnrad oben rechts.</p>')+'<button class="btn" data-act="ldback">‹ Zurück</button></div>'}
   else if(ngAsk){h+='<div class="tbt"><p>Ein neues Spiel ersetzt deinen automatischen Spielstand. Gesicherte Plätze bleiben erhalten.</p><button class="btn bad" data-act="ngyes">Ja, neues Spiel</button><button class="btn ghost" data-act="ngno">‹ Zurück</button></div>'}
   else{h+='<div class="tbt ta4">'+(hasSave()?'<button class="btn" data-act="tcont">Weiterspielen</button><button class="btn ghost" data-act="ngask">Neues Spiel</button>':'<button class="btn" data-act="tnew">Neues Spiel</button>')+'<button class="btn ghost" data-act="tldv">Spiel laden</button><button class="btn ghost" data-act="help">ⓘ So funktioniert das Spiel</button><div class="ted"><div class="meta">Edition</div><div class="seg">'+[["norm","🏒 Normal"],["xmas","🎄 Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(edCur()===x[0])+'">'+x[1]+'</button>'}).join("")+'</div></div></div>'}
@@ -4699,7 +4709,7 @@ function helpHtml(){function sec(ic,t,b,o){return '<details class="hd"'+(o?' ope
   +'<button class="btn" data-act="helpclose">Verstanden, weiterspielen</button></div>'}
 function helpPaint(){var el=document.getElementById("help");el.hidden=!helpOpen;if(helpOpen){var y=el.scrollTop;el.innerHTML=helpHtml();el.scrollTop=y;edNode(el)}else el.innerHTML=""}
 var TUT=[["home","Hallo, ich bin <b>Coach Frosti</b>, dein Co-Trainer! Das hier ist dein Vereinsgelände. Tippe auf ein Gebäude, um dorthin zu gehen."],
- ["squad","Im <b>Kader</b> stellst du 4 Sturmreihen, 3 Verteidigerpaare und den Torhüter auf. Öffne eine Reihe und tippe zwei Plätze an, um zu tauschen. Oben wechselst du zu den Spezialteams und zur Liste aller Spieler. Das gelbe <b>?</b> erklärt dir überall die Einzelheiten."],
+ ["squad","Im <b>Kader</b> stellst du 4 Sturmreihen, 3 Verteidigerpaare und den Torhüter auf. Tippe zwei Plätze an, um zu tauschen. Oben wechselst du zu den Spezialteams und zur Liste aller Spieler. Das gelbe <b>?</b> erklärt dir überall die Einzelheiten."],
  ["office","Im <b>Büro</b> siehst du unter <b>Verein</b> dein Saisonziel und deine Halle, unter <b>Personal</b> Trainerstab und Verträge und unter <b>Ruhm</b> Erfolge, Ruhmeshalle und WM. Oben im blauen Kasten wechselst du die Reiter."],
  ["youth","Im <b>Nachwuchs</b> trainieren deine Talente. Ab 17 holst du sie in den Kader."],
  ["match","Unter <b>Spieltag</b> startest du das Live-Spiel, mit einem DEL-Team spielst du dort auch im <b>Europapokal</b>: 3 Drittel, bei Gleichstand Overtime und Penaltyschießen. Auf dem Eis siehst du jeden Spieler mit Rückennummer und die Strafbank. Geht es dir zu schnell, stell das Tempo auf „Langsam“."],
