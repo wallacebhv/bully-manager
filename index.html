@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="de" data-ed="norm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bully-Manager – Version 84</title>
+<title>Bully-Manager – Version 85</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#08131F">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -1723,6 +1723,13 @@ main .lineH83 .rowA81{padding:4px 7px;font-size:12px}
 
 /* ===== Version 84 · Bildausschnitte am Rechner und Tablet ===== */
 @media(min-width:650px){main .yHero68.overview-settings69{background-size:auto,cover;background-position:0 0,50% 74%}main .yHero68.overview-table69,main .yHero68.overview-playoffs69{background-position:0 0,right 22%}}
+
+/* ===== Version 85 · Hinweisbalken antippbar ===== */
+main .hint85{width:100%;min-height:58px;text-align:left;color:var(--ink);font-family:var(--body);flex-wrap:nowrap;cursor:pointer;margin:0 0 12px;-webkit-tap-highlight-color:transparent}
+main .hint85 .ht{min-width:0}
+main .hint85:active{filter:brightness(1.15)}
+.hgo85{flex:none;font:700 24px/1 var(--body);color:var(--lab82);padding:0 4px 3px}
+main .panel[data-fold70],main details[data-fold70],main .yDraft68,#v-squad .lnSeg78,#v-squad .rows81{scroll-margin-top:84px}
 </style></head><body><!-- ===== Wallace Simulations: Start-Intro (Baustein) =====
      Einbau: Diesen ganzen Block direkt nach dem öffnenden <body>-Tag einfügen.
      Eigenständig: eigene Klassennamen (ws-...), braucht keine anderen Dateien.
@@ -4587,7 +4594,7 @@ function vFb(){var h=back("setback")+overviewHero69('settings','Feedback','',[])
    +'<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="fbwa">📱 Per WhatsApp</button><button class="btn sm ghost" data-act="fbmail">✉️ Per E-Mail</button></div>'
    +'<p class="meta" style="margin:8px 0 0">Es öffnet sich WhatsApp oder dein E-Mail-Programm mit dem fertigen Text'+(FBMAIL||FBWA?'.':'. Du wählst dort selbst, an wen es geht.')+'</p></div>';
   return h}
-function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+overviewHero69('settings','Einstellungen','Bully-Manager · Version 84',[]);
+function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+overviewHero69('settings','Einstellungen','Bully-Manager · Version 85',[]);
   if(setMsg)h+='<div class="msg" role="status">'+esc(setMsg)+'</div>';
   g75[2]+='<div class="panel" id="savep"><h3>💾 Spielstand sichern'+tip("save")+'</h3><p class="meta" style="margin:0 0 6px">Sichere deinen Spielstand <b>als Datei</b>. Fürs Tablet oder ein neues Handy schickst du sie dir selbst und tippst dort auf <b>„Datei laden“</b>.</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-act="fexp">💾 Als Datei sichern</button>'+(canShareFile()?'<button class="btn sm ghost" data-act="fshare">📤 Teilen</button>':'')+'<label class="btn sm ghost" style="cursor:pointer">📂 Datei laden<input type="file" id="fimp" accept=".json,application/json" hidden></label></div></div>';
   g75[0]+='<div class="panel"><h3>Edition</h3><div class="seg">'+[["norm","Normal"],["xmas","Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(ed===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p class="meta" style="margin:6px 0 0">Die Edition ändert Farben und einige Begriffe. Regeln und Spielstand bleiben gleich.</p></div>';
@@ -4645,11 +4652,22 @@ function rFor(f,v){var R=reasons();for(var i=0;i<R.length;i++)if(R[i].q&&R[i][f]
 function goKey(k){if(k==="officeContracts70"||k==="officeTraining70"){ofv=1;go("office");officeOpen70(k==="officeContracts70"?"contracts":"training")}else if(k==="office1"){ofv=1;go("office")}else if(k==="office0"){ofv=0;go("office")}else if(k==="squad"){sqv=0;pdet=null;go("squad")}else go(k)}
 function stripTags(x){return String(x).replace(/<[^>]*>/g,"")}
 function injHint(){var I=roster(S.club).filter(function(p){return p.inj});if(!I.length)return "";
-  return '<div class="hint" role="status"><span class="hi" aria-hidden="true">🚑</span><span class="ht"><b>Verletzt:</b> '+I.map(function(p){return esc(p.n)+' (noch '+p.inj+' Spieltag'+(p.inj>1?'e':'')+')'}).join(", ")+'. '+(I.length===1?'Er spielt':'Sie spielen')+' nicht und '+(I.length===1?'wurde':'wurden')+' automatisch ersetzt. Mit einem 🧊 Eisbad aus dem Shop geht es schneller.</span></div>'}
+  return hintBar85("injured","","🚑",'<b>Verletzt:</b> '+I.map(function(p){return esc(p.n)+' (noch '+p.inj+' Spieltag'+(p.inj>1?'e':'')+')'}).join(", ")+'. '+(I.length===1?'Er spielt':'Sie spielen')+' nicht und '+(I.length===1?'wurde':'wurden')+' automatisch ersetzt. Mit einem 🧊 Eisbad aus dem Shop geht es schneller.')}
 function hintHtml(v){if(v==="home"||v==="match"||v==="tm"||(v==="squad"&&pdet!=null))return "";var R=reasons().filter(function(r){return r.tab===v&&r.ic!=="🚑"});
   if(v==="squad"){var hs=injHint();S.injs={};roster(S.club).forEach(function(p){if(p.inj)S.injs[p.i]=1});return hs+R.map(hrow).join("")}
   return R.map(hrow).join("")}
-function hrow(r){return '<div class="hint'+(r.a==="auto"?' tired65':'')+'" role="status"><span class="hi" aria-hidden="true">'+r.ic+'</span><span class="ht">'+r.t+'</span>'+(r.a&&r.a!=="auto"?'<button class="btn sm" data-act="'+r.a+'">'+r.al+'</button>':'')+'</div>'}
+/* ===== 85 · Hinweisbalken führen direkt zum Ziel ===== */
+function hintBar85(k,cls,ic,t){return '<button class="hint hint85'+cls+'" data-act="hint85" data-k="'+k+'"><span class="hi" aria-hidden="true">'+ic+'</span><span class="ht">'+t+'</span><span class="hgo85" aria-hidden="true">›</span></button>'}
+function toEl85(sel){var e=document.querySelector(sel);if(e&&e.scrollIntoView)e.scrollIntoView({block:"start",behavior:"smooth"})}
+function hintGo85(k){
+  if(k==="tired"){var g=["f","d","g"].filter(lnWarn78)[0];sqv=0;sel=null;if(g)sqLn78=g;render();toEl85("#v-squad .lnSeg78")}
+  else if(k==="injured"){var I=roster(S.club).filter(function(p){return p.inj});
+    if(I.length===1){profileReturn72=window.scrollY||0;pdet=I[0].i;sellAsk=false;render();window.scrollTo(0,0)}
+    else{sqv=2;sqPos63="A";sqOrder63="pos";render();[["F"],["D"],["G"]].forEach(function(x){var d=document.querySelector('#v-squad details[data-fold70="all81'+x[0]+'"]');if(d)d.open=I.some(function(p){return p.p===x[0]})});toEl85("#v-squad .rows81")}}
+  else if(k==="youth")toEl85("#v-youth .yDraft68");
+  else if(k==="eu")go("match");
+  else goKey(k)}
+function hrow(r){return hintBar85(r.a==="auto"?"tired":r.k,r.a==="auto"?" tired65":"",r.ic,r.t)}
 function kaderAlert(){return !!S.draft||sqAlert()||ofAlert()}
 function navPaint(){var g=NAVG[tab]||"home",L=NAV[g],el=document.getElementById("snav");if(g!=="extra")navLast[g]=tab;
   document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-current",String(b.dataset.g===g));if(b.dataset.g==="spiel"||b.dataset.g==="kader"){var rr=rFor("g",b.dataset.g);if(rr){b.setAttribute("data-n",rr.ic);b.title=stripTags(rr.t)}else{b.removeAttribute("data-n");b.removeAttribute("title")}}if(b.dataset.g==="home"){var tn=decCount77();if(tn&&g!=="home")b.setAttribute("data-n",String(Math.min(9,tn)));else b.removeAttribute("data-n")}});
@@ -4675,7 +4693,7 @@ var ARENA="data:image/webp;base64,UklGRtiMAABXRUJQVlA4IMyMAABwwAKdASqkAesCPtFWo0
 function celPaint(){var el=document.getElementById("cel");if(!el)return;if(!S||!S.cel||titleOn||S.club==null){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;el.innerHTML='<div class="cbox"><img src="'+CELIMG+'" alt="Dein Team feiert mit dem Pokal"><h2>🏆 MEISTER!</h2><p><b>'+esc(tname(S.club))+'</b> holt den Titel! Die Mannschaft feiert mit dem Pokal.</p><p class="meta">+200 Pucks · Der Pokal steht jetzt in deiner Vitrine.</p><button class="btn" data-act="celok">Weiter feiern ›</button></div>'}
 function titlePaint(){document.documentElement.setAttribute("data-theme",themeGet());var el=document.getElementById("title");if(!titleOn){el.hidden=true;el.innerHTML="";return}
-  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 84</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
+  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 85</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
   if(titleView==="load"){var sl=slotsGet();h+='<div class="tbt" style="text-align:left"><h2 style="justify-content:center">Spiel laden</h2>'+(slMsg?'<p class="msg">'+esc(slMsg)+'</p>':'')+(sl.filter(Boolean).length?[0,1,2,3,4].map(function(i){var o=sl[i];return o?'<button class="btn ghost" data-act="tload" data-n="'+i+'">Platz '+(i+1)+': '+esc(o.n)+'</button>':''}).join(""):'<p class="meta" style="text-align:center">Noch keine Spielstände gesichert. Im Spiel sicherst du sie über das Zahnrad oben rechts.</p>')+'<button class="btn" data-act="ldback">‹ Zurück</button></div>'}
   else if(ngAsk){h+='<div class="tbt"><p>Ein neues Spiel ersetzt deinen automatischen Spielstand. Gesicherte Plätze bleiben erhalten.</p><button class="btn bad" data-act="ngyes">Ja, neues Spiel</button><button class="btn ghost" data-act="ngno">‹ Zurück</button></div>'}
   else{h+='<div class="tbt ta4">'+(hasSave()?'<button class="btn" data-act="tcont">Weiterspielen</button><button class="btn ghost" data-act="ngask">Neues Spiel</button>':'<button class="btn" data-act="tnew">Neues Spiel</button>')+'<button class="btn ghost" data-act="tldv">Spiel laden</button><button class="btn ghost" data-act="help">ⓘ So funktioniert das Spiel</button><div class="ted"><div class="meta">Edition</div><div class="seg">'+[["norm","🏒 Normal"],["xmas","🎄 Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(edCur()===x[0])+'">'+x[1]+'</button>'}).join("")+'</div></div></div>'}
@@ -4844,6 +4862,7 @@ document.addEventListener("click",function(e){
   case "mkorder63":mkOrder63=t.dataset.v;break;
   case "sqv":sqv=+t.dataset.v;sel=null;break;
   case "exall81":exAll81=!exAll81;break;
+  case "hint85":hintGo85(t.dataset.k);return;
   case "ln78":if(["f","d","g"].indexOf(t.dataset.v)>=0)sqLn78=t.dataset.v;break;
   case "spon78":spPick78(+t.dataset.v);break;
   case "fare78":farePlay78(false);break;
