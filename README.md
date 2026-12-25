@@ -10,3 +10,7 @@ Spielen: https://wallacebhv.github.io/bully-manager/
 - **iPhone (Safari):** Link öffnen, Teilen-Symbol → „Zum Home-Bildschirm“.
 
 Spielstände bleiben auf dem jeweiligen Gerät gespeichert.
+
+## Hinweis zur Veröffentlichung
+
+Die App läuft über GitHub Pages (Branch `main`, Ordner `/`). Das Repo muss dafür öffentlich bleiben: Wird es auf privat gestellt, schaltet GitHub die Seite ab und das App-Symbol zeigt „Seite nicht gefunden“.
