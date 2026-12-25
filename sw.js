@@ -1,5 +1,5 @@
 // Bully-Manager Offline-Speicher. Bei jeder neuen Spielversion VERSION erhöhen.
-const VERSION = 'v55-1';
+const VERSION = 'v74-1';
 const CACHE = 'bully-manager-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
@@ -20,7 +20,9 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   // Spielseite: erst online versuchen (neue Version), sonst aus dem Speicher.
   if (req.mode === 'navigate') {
+    // Fehlerseiten (z. B. 404) nie speichern, dann lieber das gespeicherte Spiel starten.
     e.respondWith(fetch(req).then(res => {
+      if (!res.ok) return caches.match('./index.html').then(hit => hit || res);
       const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res;
     }).catch(() => caches.match('./index.html')));
     return;
