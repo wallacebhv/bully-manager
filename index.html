@@ -1559,7 +1559,30 @@ body.breakOpen73{overflow:hidden!important}
 .fare78 h3{margin:0 0 5px;font-size:17px}.fare78 p{margin:0 0 7px;line-height:1.4}
 .fareRes78{font:400 19px/1 var(--display)}
 .dec77 .spon78 h2{font-size:17px}
-</style></head><body><div id="roombg" aria-hidden="true"></div>
+</style></head><body><!-- ===== Wallace Simulations: Start-Intro (Baustein) =====
+     Einbau: Diesen ganzen Block direkt nach dem öffnenden <body>-Tag einfügen.
+     Eigenständig: eigene Klassennamen (ws-...), braucht keine anderen Dateien.
+     Verhalten: Logo erscheint beim Start ca. 1,9 s, Tippen/Klicken/Enter/Esc überspringt. -->
+<style>
+.ws-splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#23262b,#0b0c0e 70%);color:#f2f2ee;cursor:pointer;transition:opacity .45s;-webkit-tap-highlight-color:transparent}
+.ws-splash.ws-out{opacity:0;pointer-events:none}
+.ws-splash[hidden]{display:none}
+.ws-splash svg{width:min(34vw,140px);height:auto;animation:ws-pop .8s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 10px 30px rgba(255,180,30,.25))}
+.ws-splash b{font:900 clamp(22px,6vw,34px)/1 "Titillium Web",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.3em;display:flex;flex-direction:column;align-items:center;gap:6px;animation:ws-fu .6s .35s both;padding-left:.3em}
+.ws-splash b span{font:700 clamp(11px,3vw,14px) "Titillium Web",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.55em;color:#ffd21f;padding-left:.55em}
+.ws-splash small{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));color:#6c7781;font:12px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;animation:ws-fu .5s .9s both}
+@keyframes ws-pop{from{opacity:0;transform:scale(.4) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes ws-fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ws-splash svg,.ws-splash b,.ws-splash small{animation:none}}
+</style>
+<div id="ws-splash" class="ws-splash" role="button" tabindex="0" aria-label="Wallace Simulations, tippen zum Überspringen"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ws-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd21f"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs><rect x="6" y="6" width="108" height="108" rx="26" fill="#14161a" stroke="url(#ws-g)" stroke-width="5"/><path d="M24 36l14 50 12-34 10 34 12-34 10 34 14-50" fill="none" stroke="url(#ws-g)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 98h30M56 98h22M86 98h16" stroke="#ffd21f" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg><b>WALLACE<span>SIMULATIONS</span></b><small>Tippen zum Überspringen</small></div>
+<script>
+(function(){var sp=document.getElementById("ws-splash");if(!sp)return;var done=false;
+ function hide(){if(done)return;done=true;sp.classList.add("ws-out");setTimeout(function(){sp.hidden=true},500)}
+ sp.addEventListener("click",hide);sp.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "||e.key==="Escape")hide()});
+ setTimeout(hide,window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches?700:1900)})();
+</script>
+<!-- ===== Ende Wallace-Intro ===== --><div id="roombg" aria-hidden="true"></div>
 <header class="top" id="topbar"><div class="in">
   <span id="hc"></span>
   <div class="grow"><h1><span class="hlg" id="hlg" aria-hidden="true"></span>Bully-Manager<span class="pill" id="edp">Normal</span></h1><p id="sub"></p><span class="hrow"><button class="hbtn" data-act="help" aria-label="Anleitung: So funktioniert das Spiel"><i>i</i>Hilfe</button><button class="hbtn" data-act="savego" aria-label="Spielstand sichern">💾<span class="hbl"> Sichern</span></button><button class="hbtn" data-tab="fb" aria-label="Feedback senden">💬<span class="hbl"> Feedback</span></button></span></div>
