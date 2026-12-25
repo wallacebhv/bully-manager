@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="de" data-ed="norm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bully-Manager – Version 80</title>
+<title>Bully-Manager – Version 81</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#08131F">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -1582,6 +1582,22 @@ html[data-theme=light] .nw .nd{color:var(--ink)}html[data-theme=light] .nw.a .nd
 .compactFold70[data-fold70=press]{border-color:var(--signal)!important;background:color-mix(in srgb,var(--signal) 9%,var(--surface))}
 .compactFold70[data-fold70=press] .foldLabel70 b::before{content:"🎤 "}
 .compactFold70[data-fold70=press] .foldLabel70 small{color:var(--signal);font-weight:800;font-size:12px}
+
+/* ===== Version 81 · Kader kurz und zugeklappt ===== */
+.auto81{display:flex;gap:8px;align-items:center;margin:0 0 10px}.auto81 .btn{margin:0;min-height:42px}.auto81>.btn{flex:1 1 0;min-width:0}
+.rot81{display:flex!important;align-items:center;justify-content:space-between;gap:8px}.rot81 .sw75{flex:none}.auto81 .tip{flex:none;margin:0 2px}
+.rotI81{margin:-4px 0 10px;font-size:12px}
+.rows81{display:grid;gap:7px;margin:0 0 10px}
+.rows81>.lnHint78{margin:1px 0 0}
+.rowF81>summary{display:flex;align-items:center}
+.rowN81{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--hl);font:800 15px/1 var(--body);color:var(--ink)}
+.rowT81{flex:1;min-width:0;display:grid;gap:3px}.rowT81 b{font:800 14px/1.15 var(--body)}
+.rowT81 small{font-size:12px;line-height:1.25;color:var(--muted);font-weight:600}
+.rowT81 .no{color:var(--bad);font-weight:800}
+.rowA81{flex:none;font:800 13px/1 var(--body);padding:6px 7px;border-radius:8px;background:color-mix(in srgb,var(--signal) 18%,var(--surface));color:var(--ink)}
+#v-squad .lnr.one81{grid-template-columns:repeat(3,minmax(0,1fr))!important;border:0;background:transparent;padding:0;margin:0}#v-squad .lnr.dp.one81{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#v-squad .lnr.one81+.lnr.one81{margin-top:6px}
+.yGrid68{align-items:start}.yGrid68 .compactFold70 .yCard68{border:0;box-shadow:none;padding:2px}
 </style></head><body><!-- ===== Wallace Simulations: Start-Intro (Baustein) =====
      Einbau: Diesen ganzen Block direkt nach dem öffnenden <body>-Tag einfügen.
      Eigenständig: eigene Klassennamen (ws-...), braucht keine anderen Dateien.
@@ -2168,6 +2184,7 @@ var TIPS={save:["Spielstand sichern","Das Spiel speichert automatisch, aber nur 
  wm:["Weltmeisterschaft","Nach jeder Saison spielt die WM. Deine besten Spieler (ab Stärke 74) werden automatisch für ihr Land eingeladen. Du musst nichts tun.","Medaillengewinner kommen mit +1 Stärke zurück, alle anderen mit frischer Energie. Für jeden Teilnehmer bekommst du 10 Pucks."],
  ach:["Erfolge","Erfolge sammelst du ganz nebenbei, zum Beispiel für einen Shutout, einen Hattrick oder den Meistertitel. Graue Abzeichen fehlen dir noch."],
  hof:["Ruhmeshalle","Hier stehen die besten Scorer deiner Vereinsgeschichte. Beendet ein Spieler mit 60 Punkten oder 5 Saisons für deinen Verein seine Karriere, wird sein Trikot unter das Hallendach gezogen und seine Nummer gesperrt."],
+ rot81:["Automatische Rotation","Ist der Schalter an, bekommen müde Spieler vor jedem Spiel von selbst eine Pause."],
  press:["Pressekonferenz","Etwa alle paar Wochen und bei großen Spielen wollen die Reporter etwas hören. Ein Tipp auf eine Antwort reicht. Die Farbe zeigt, was eine Antwort bringt: <b>Grün</b> ist Energie, <b>Rosa</b> sind die Fans, <b>Blau</b> ist Stärke im nächsten Spiel. Kleinere Sprüche landen nur kurz in der Zeitung. Keine Lust? Einfach „Überspringen“."],
  board:["Vorstand und Saisonziel","Der Vorstand gibt dir vor jeder Saison ein Ziel, passend zur Stärke deines Teams. Erreichst du es, gibt es 100 Pucks und mehr Vertrauen.","Verfehlst du es, sinkt das Vertrauen um 25 %. Fällt es auf 0, wirst du entlassen und musst bei einem anderen Verein neu anfangen."],
  derby:["Derby","Jeder Verein hat einen Erzrivalen. Derbys erkennst du am 🔥 im Spielplan.","Die Halle ist voller, die Fans fiebern stärker mit: Ein Sieg bringt 25 Pucks extra und viel Fanstimmung, eine Niederlage kostet Stimmung."],
@@ -2963,7 +2980,7 @@ function ctrHtml(){var pr=payroll(),cap=capOn(),h='<div class="panel"><h2>📝 V
   else h+='<p class="meta" style="margin:4px 0 8px">In dieser Liga gibt es keine Gehaltsobergrenze.</p>';
   var ex=roster(S.club).filter(function(p){return p.ct<=1}).sort(function(a,b){return b.s-a.s});
   var exS=ex.reduce(function(a,p){return a+extC(p)},0);
-  h+='<h3 style="margin:6px 0 4px">Laufen nach dieser Saison aus ('+ex.length+')</h3>'+(ex.length>1?'<button class="btn sm" data-act="extall" style="margin:0 0 6px"'+(ex.some(function(p){return S.pk>=extC(p)})?'':' disabled')+'>📝 Alle verlängern · '+exS+' Pucks</button><p class="meta" style="margin:0 0 6px">Reichen die Pucks nicht für alle, werden die stärksten zuerst verlängert.</p>':'')+(ex.length?ex.map(function(p){var c=extC(p);return '<div class="mk"><span class="pav">'+porImg(p,36)+'</span><span class="rt">'+p.s+'</span><span class="nn">'+esc(p.n)+'<small>'+PN[p.p]+' · '+p.a+' J. · neu '+mio(sal(p))+' '+cur()+'</small></span><button class="btn sm" data-act="ext" data-p="'+p.i+'"'+(S.pk>=c?'':' disabled')+'>+'+extYrs(p)+' J.<br>'+c+' P.</button></div>'}).join(""):'<p class="meta" style="margin:0">Kein Vertrag läuft aus. Alles im grünen Bereich.</p>');
+  h+='<h3 style="margin:6px 0 4px">Laufen nach dieser Saison aus ('+ex.length+')</h3>'+(ex.length>1?'<button class="btn sm" data-act="extall" style="margin:0 0 6px"'+(ex.some(function(p){return S.pk>=extC(p)})?'':' disabled')+'>📝 Alle verlängern · '+exS+' Pucks</button><p class="meta" style="margin:0 0 6px">Reichen die Pucks nicht für alle, werden die stärksten zuerst verlängert.</p>':'')+(ex.length?(exAll81?ex:ex.slice(0,5)).map(function(p){var c=extC(p);return '<div class="mk"><span class="pav">'+porImg(p,36)+'</span><span class="rt">'+p.s+'</span><span class="nn">'+esc(p.n)+'<small>'+PN[p.p]+' · '+p.a+' J. · neu '+mio(sal(p))+' '+cur()+'</small></span><button class="btn sm" data-act="ext" data-p="'+p.i+'"'+(S.pk>=c?'':' disabled')+'>+'+extYrs(p)+' J.<br>'+c+' P.</button></div>'}).join("")+(ex.length>5?'<button class="btn sm ghost" data-act="exall81" style="margin-top:6px">'+(exAll81?'Weniger zeigen':'Alle zeigen ('+ex.length+')')+'</button>':''):'<p class="meta" style="margin:0">Kein Vertrag läuft aus. Alles im grünen Bereich.</p>');
   return h+'<p class="meta" style="margin:8px 0 0">Wer nicht verlängert wird, geht nach der Saison.</p></div>'}
 function achHtml(){var A=S.ach||{};return '<div class="panel"><h2>🏅 Erfolge ('+Object.keys(A).length+' von '+ACH.length+')'+tip("ach")+'</h2><div class="achg">'+ACH.map(function(x){var g=A[x[0]];return '<div class="'+(g?'':'no')+'" title="'+x[3]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span><small class="meta" style="font-size:11px">'+(g?'Saison '+g:x[3])+'</small></div>'}).join("")+'</div></div>'}
 function hofHtml(){var m={};Object.keys(S.rec||{}).forEach(function(k){var x=S.rec[k];m[k]={n:x.n,g:x.g,a:x.a,yrs:x.yrs}});
@@ -3190,26 +3207,40 @@ function shopOverview69(){
   return overviewHero69('shop','Shop',null,[[S.pk.toLocaleString('de-DE'),'Pucks'],[cnt,'Restbestand'],[cos+'/'+(COSI.length+STY.length),'Kosmetik']],{className:'marketBalance66 shopBalance66'});
 }
 
+/* ===== Version 81 · Kader kurz und zugeklappt ===== */
+var exAll81=false;
+function foldReset81(v){exAll81=false;Object.keys(folds64).forEach(function(k){if(k.indexOf("v-"+v+"|")===0)delete folds64[k]})}
+function warnP81(p){return p.inj||p.e<50}
+// Eine Reihe als Zeile: Nummer, Namen und Durchschnitt. Antippen zeigt die Karten.
+function rowFold81(key,num,title,ids,avg,body){
+  var ps=ids.map(Q).filter(Boolean);
+  return '<details class="fold63 compactFold70 rowF81" data-fold70="'+key+'"><summary><span class="rowN81" aria-hidden="true">'+num+'</span><span class="rowT81"><b>'+title+'</b><small>'+ps.map(function(p){return '<span'+(warnP81(p)?' class="no"':'')+'>'+(p.inj?'🚑 ':p.e<50?'😮‍💨 ':'')+esc(p.n.split(" ").slice(-1)[0])+'</span>'}).join(", ")+'</small></span><span class="rowA81">Ø '+avg+'</span><span class="foldArrow70" aria-hidden="true">⌄</span></summary><div class="foldBody63">'+body+'</div></details>'}
+function listFold81(key,title,list,act){
+  var bad=list.filter(warnP81).length,avg=list.length?Math.round(list.reduce(function(a,p){return a+p.s},0)/list.length):0;
+  return fold70(key,title+" ("+list.length+")",(list.length?"Stärke Ø "+avg:"Hier sind alle eingeteilt.")+(bad?" · "+bad+" müde oder verletzt":""),list.length?'<div class="res">'+list.map(function(p){return prHtml(p,act)}).join("")+'</div>':'<p class="meta" style="margin:0">Hier sind alle eingeteilt.</p>',false)}
 function vSquad(){
   fixLineup();
   if(pdet!=null)return vPlayer(Q(pdet));
   var nAll=roster(S.club).length,h=squadOverview69()+'<div class="seg sqseg" role="group" aria-label="Kader-Ansicht">'+[["Reihen"],["Spezialteams"],["Alle ("+nAll+")"]].map(function(x,i){return '<button data-act="sqv" data-v="'+i+'" aria-pressed="'+(sqv===i)+'">'+x[0]+'</button>'}).join("")+'</div>';
-  h+='<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="auto">'+(coLv()?'🧑‍🏫 Co-Trainer stellt auf':'Automatisch aufstellen')+'</button>'+(sel?'<button class="btn sm ghost" data-act="selx">Auswahl aufheben</button>':'')+'</div>'+(sqv===0?rotHtml75():'');
+  if(sqv!==2)h+='<div class="auto81"><button class="btn sm" data-act="auto">'+(coLv()?'🧑‍🏫 Co-Trainer stellt auf':'Automatisch aufstellen')+'</button>'+(sel?'<button class="btn sm ghost" data-act="selx">Auswahl aufheben</button>':sqv===0?'<button class="btn sm ghost rot81" data-act="rot75" aria-pressed="'+!!S.rot+'"><span>🔄 Rotation</span><i class="sw75'+(S.rot?' on':'')+'" aria-hidden="true"></i></button>'+tip("rot81"):'')+'</div>'+(sqv===0&&S.rot&&S.rotI&&S.rotI.length?'<p class="meta rotI81">Zuletzt geschont: '+S.rotI.map(esc).join(", ")+'</p>':'');
   if(sqv===0){
-  h+='<div class="seg lnSeg78" role="group" aria-label="Mannschaftsteil">'+[["f","Sturm"],["d","Abwehr"],["g","Tor"]].map(function(x){return '<button data-act="ln78" data-v="'+x[0]+'" aria-pressed="'+(sqLn78===x[0])+'">'+x[1]+(lnWarn78(x[0])?' <i class="lnW78" title="Müde oder verletzt" aria-label="Müde oder verletzt"></i>':'')+'</button>'}).join("")+'</div><div class="panel lnPanel78">';
-  if(sqLn78==="f")h+='<div class="lines">'+[0,1,2,3].map(function(r){return '<div class="lnr">'+lineHead64(r+1,rowAvg(S.ln.f[r],"F"),"Sturm")+[0,1,2].map(function(i){return lineupCard64("f",r,i)}).join("")+'</div>'}).join("")+'</div>';
-  if(sqLn78==="d")h+='<div class="lines">'+[0,1,2].map(function(r){return '<div class="lnr dp">'+lineHead64(r+1,rowAvg(S.ln.d[r],"D"),"Abw.")+[0,1].map(function(i){return lineupCard64("d",r,i)}).join("")+'</div>'}).join("")+'</div>';
+  h+='<div class="seg lnSeg78" role="group" aria-label="Mannschaftsteil">'+[["f","Sturm"],["d","Abwehr"],["g","Tor"]].map(function(x){return '<button data-act="ln78" data-v="'+x[0]+'" aria-pressed="'+(sqLn78===x[0])+'">'+x[1]+(lnWarn78(x[0])?' <i class="lnW78" title="Müde oder verletzt" aria-label="Müde oder verletzt"></i>':'')+'</button>'}).join("")+'</div><div class="rows81">';
+  if(sqLn78==="f")h+=[0,1,2,3].map(function(r){return rowFold81("lnf"+r,r+1,(r+1)+". Reihe",S.ln.f[r],rowAvg(S.ln.f[r],"F"),'<div class="lnr one81">'+[0,1,2].map(function(i){return lineupCard64("f",r,i)}).join("")+'</div>')}).join("");
+  if(sqLn78==="d")h+=[0,1,2].map(function(r){return rowFold81("lnd"+r,r+1,(r+1)+". Paar",S.ln.d[r],rowAvg(S.ln.d[r],"D"),'<div class="lnr dp one81">'+[0,1].map(function(i){return lineupCard64("d",r,i)}).join("")+'</div>')}).join("");
   if(sqLn78==="g")h+='<div class="lnr dp"><span class="lnl">🥅<small>Start</small></span>'+lineupCard64("g",0,0)+lineupCard64("g",0,1)+'</div><p class="meta" style="margin:6px 0 0;font-size:13px">Links der Starter, rechts der Ersatz. Form: '+[0,1].map(function(i){var g=Q(S.ln.g[i]);return g?esc(g.n.split(" ").slice(-1)[0])+' '+formTxt(g):''}).join(" · ")+' '+tip("goalie")+'</p>';
-  h+='<p class="meta lnHint78">'+(sel?'Jetzt den zweiten Platz oder einen Ersatzspieler antippen.':'Zwei Karten antippen zum Tauschen · Porträt öffnet das Profil')+'</p></div>';
+  h+='<p class="meta lnHint78">'+(sel?'Jetzt den zweiten Platz oder einen Ersatzspieler antippen.':(sqLn78==="g"?'Zwei Karten antippen zum Tauschen · Porträt öffnet das Profil':'Reihe antippen, dann zwei Karten zum Tauschen'))+'</p></div>';
   }
-  if(sqv===1)h+='<p class="meta" style="margin:0 0 8px">Karte antippen, dann erscheinen die passenden Spieler. '+tip("spez")+'</p>';
-  if(sqv===1)h+='<div class="panel"><div class="lsec">⚡ Powerplay <b>Ø '+rowAvg(S.spl.pp,"F")+'</b></div><div class="lines"><div class="lnr"><span class="lnl">PP<small>Sturm</small></span>'+lineupCard64("pp",0,0)+lineupCard64("pp",0,1)+lineupCard64("pp",0,2)+'</div><div class="lnr dp"><span class="lnl">PP<small>Abwehr</small></span>'+lineupCard64("pp",0,3)+lineupCard64("pp",0,4)+'</div></div><div class="lsec">🛡️ Unterzahl <b>Ø '+rowAvg(S.spl.pk,"D")+'</b></div><div class="lines"><div class="lnr dp"><span class="lnl">UZ<small>Sturm</small></span>'+lineupCard64("pk",0,0)+lineupCard64("pk",0,1)+'</div><div class="lnr dp"><span class="lnl">UZ<small>Abwehr</small></span>'+lineupCard64("pk",0,2)+lineupCard64("pk",0,3)+'</div></div></div>';
+  if(sqv===1)h+='<p class="meta" style="margin:0 0 8px">Einheit öffnen und eine Karte antippen, dann erscheinen die passenden Spieler. '+tip("spez")+'</p>';
+  if(sqv===1)h+='<div class="rows81">'+rowFold81("pp81","⚡","Powerplay",S.spl.pp,rowAvg(S.spl.pp,"F"),'<div class="lnr one81">'+[0,1,2].map(function(i){return lineupCard64("pp",0,i)}).join("")+'</div><div class="lnr dp one81">'+[3,4].map(function(i){return lineupCard64("pp",0,i)}).join("")+'</div>')+rowFold81("pk81","🛡️","Unterzahl",S.spl.pk,rowAvg(S.spl.pk,"D"),'<div class="lnr dp one81">'+[0,1].map(function(i){return lineupCard64("pk",0,i)}).join("")+'</div><div class="lnr dp one81">'+[2,3].map(function(i){return lineupCard64("pk",0,i)}).join("")+'</div>')+'</div>';
   if(sqv===1&&sel&&sel.k!=="r"){var sp78=slotPos(sel),sk=roster(S.club).filter(function(p){return p.p===sp78}).sort(function(a,b){return b.s-a.s});h+='<div class="panel"><h3>'+(sp78==="D"?'Verteidiger':'Stürmer')+' wählen</h3><div class="res">'+sk.map(function(p){return prHtml(p,"res",false)}).join("")+'</div></div>'}
   var inL={};lnIds(S.ln).forEach(function(id){inL[id]=1});
   var rs=roster(S.club).filter(function(p){return !inL[p.i]&&p.p===sqLn78.toUpperCase()}).sort(function(a,b){return "GDF".indexOf(a.p)-"GDF".indexOf(b.p)||b.s-a.s});
-  if(sqv===0)h+='<div class="panel"><h3>Ersatzspieler ('+rs.length+')</h3><div class="res">'+(rs.length?rs.map(function(p){return prHtml(p,"res",sel&&sel.k==="r"&&sel.p===p.i)}).join(""):'<p class="meta">Hier sind alle eingeteilt.</p>')+'</div></div>';
+  if(sqv===0&&!sel)h+=listFold81("res81","Ersatzspieler",rs,"res");
+  if(sqv===0&&sel)h+='<div class="panel"><h3>Ersatzspieler ('+rs.length+')</h3><div class="res">'+(rs.length?rs.map(function(p){return prHtml(p,"res",sel&&sel.k==="r"&&sel.p===p.i)}).join(""):'<p class="meta">Hier sind alle eingeteilt.</p>')+'</div></div>';
   var all=squadList63(roster(S.club));
-  if(sqv===2)h+=squadFilter63()+'<div class="panel"><h3>Spieler ('+all.length+')'+tip("enf")+'</h3><div class="res">'+(all.length?all.map(function(p){return prHtml(p,"pinfo")}).join(""):'<p class="meta">Keine Spieler in dieser Auswahl.</p>')+'</div></div>';
+  var grp81=sqPos63==="A"&&sqOrder63==="pos";
+  if(sqv===2&&grp81)h+=squadFilter63()+'<div class="rows81">'+[["F","Sturm"],["D","Abwehr"],["G","Tor"]].map(function(x){return listFold81("all81"+x[0],x[1],all.filter(function(p){return p.p===x[0]}),"pinfo")}).join("")+'</div>';
+  if(sqv===2&&!grp81)h+=squadFilter63()+'<div class="panel"><h3>Spieler ('+all.length+')'+tip("enf")+'</h3><div class="res">'+(all.length?all.map(function(p){return prHtml(p,"pinfo")}).join(""):'<p class="meta">Keine Spieler in dieser Auswahl.</p>')+'</div></div>';
   return h}
 var sellAsk=false,sqv=0,profileReturn72=null;
 function vPlayer(p){if(!p){pdet=null;return vSquad()}
@@ -3279,7 +3310,7 @@ function youthGrid68(y){
   var ui=youthUi68(),full=roster(S.club).length>=ROSTMAX;
   if(!y.length)return '<div class="panel yEmpty68"><h3>Noch keine Talente</h3><button class="btn" data-act="yview68" data-v="scout">Talent scouten · '+YSCOST68+' Pucks</button></div>';
   var list=y.slice().sort(function(a,b){return (b.i===ui.last)-(a.i===ui.last)||(b.a>=17)-(a.a>=17)||Math.max(b.pot||b.s,b.s)-Math.max(a.pot||a.s,a.s)||b.s-a.s}),last=ui.last!=null?y.find(function(p){return p.i===ui.last}):null;
-  return (last?'<div class="yFound68'+(last.jw?' rare68':'')+'" role="status"><b>'+(last.jw?'💎 Ausnahmetalent entdeckt!':'Neues Talent entdeckt!')+'</b><span>'+esc(last.n)+' · Potenzial '+last.pot+'</span></div>':'')+'<div class="yGrid68">'+list.map(function(p){return youthCard68(p,full,ui)}).join("")+'</div>'
+  return (last?'<div class="yFound68'+(last.jw?' rare68':'')+'" role="status"><b>'+(last.jw?'💎 Ausnahmetalent entdeckt!':'Neues Talent entdeckt!')+'</b><span>'+esc(last.n)+' · Potenzial '+last.pot+'</span></div>':'')+'<div class="yGrid68">'+list.map(function(p){var pot=Math.max(p.s,p.pot||p.s);return ui.last===p.i?youthCard68(p,full,ui):fold70("tal81"+p.i,p.n+(p.jw?" 💎":""),PN[p.p]+" · "+p.a+" J. · Stärke "+p.s+" → "+pot+(p.a>=17&&!full?" · kaderbereit":""),youthCard68(p,full,ui),false)}).join("")+'</div>'
 }
 function regionFlag68(k){
   if(k==="de")return flag66("del");
@@ -4402,7 +4433,7 @@ function vFb(){var h=back("setback")+'<h2>💬 Feedback</h2>';if(fbMsg)h+='<div 
    +'<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="fbwa">📱 Per WhatsApp</button><button class="btn sm ghost" data-act="fbmail">✉️ Per E-Mail</button></div>'
    +'<p class="meta" style="margin:8px 0 0">Es öffnet sich WhatsApp oder dein E-Mail-Programm mit dem fertigen Text'+(FBMAIL||FBWA?'.':'. Du wählst dort selbst, an wen es geht.')+'</p></div>';
   return h}
-function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+'<h2>Einstellungen</h2><p class="meta" style="margin:-6px 0 12px">Bully-Manager · Version 80</p>';
+function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+'<h2>Einstellungen</h2><p class="meta" style="margin:-6px 0 12px">Bully-Manager · Version 81</p>';
   if(setMsg)h+='<div class="msg" role="status">'+esc(setMsg)+'</div>';
   g75[2]+='<div class="panel" id="savep"><h3>💾 Spielstand sichern'+tip("save")+'</h3><p class="meta" style="margin:0 0 6px">Sichere deinen Spielstand <b>als Datei</b>. Fürs Tablet oder ein neues Handy schickst du sie dir selbst und tippst dort auf <b>„Datei laden“</b>.</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-act="fexp">💾 Als Datei sichern</button>'+(canShareFile()?'<button class="btn sm ghost" data-act="fshare">📤 Teilen</button>':'')+'<label class="btn sm ghost" style="cursor:pointer">📂 Datei laden<input type="file" id="fimp" accept=".json,application/json" hidden></label></div></div>';
   g75[0]+='<div class="panel"><h3>Edition</h3><div class="seg">'+[["norm","Normal"],["xmas","Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(ed===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p class="meta" style="margin:6px 0 0">Die Edition ändert Farben und einige Begriffe. Regeln und Spielstand bleiben gleich.</p></div>';
@@ -4448,7 +4479,7 @@ function reasons(){var R=[],ln=S.ln?lnIds(S.ln).map(Q).filter(Boolean):[],mh=S.m
   var inj=roster(S.club).filter(function(p){return p.inj&&!(S.injs&&S.injs[p.i])});
   if(inj.length)R.push({g:"kader",tab:"squad",k:"squad",ic:"🚑",t:(inj.length===1?"<b>"+esc(inj[0].n)+"</b> hat sich verletzt.":"<b>"+inj.length+" Spieler</b> haben sich verletzt.")});
   var tir=ln.filter(function(p){return !p.inj&&p.e<50});
-  if(tir.length&&!S.rot)R.push({g:"kader",tab:"squad",k:"squad",ic:"😮‍💨",t:"<b>"+tir.length+" müde Spieler</b> in den Reihen (Energie unter 50 %): "+tir.slice(0,4).map(function(p){return esc(p.n.split(" ").slice(-1)[0])}).join(", ")+(tir.length>4?" …":"")+".",a:"auto",al:"Automatisch aufstellen"});
+  if(tir.length&&!S.rot)R.push({g:"kader",tab:"squad",k:"squad",ic:"😮‍💨",t:"<b>"+tir.length+" müde Spieler</b> in den Reihen.",a:"auto",al:"Automatisch aufstellen"});
   if(S.draft)R.push({q:1,g:"kader",tab:"youth",k:"youth",ic:"🎓",t:"Wähle dein Draft-Talent (Pick Nr. "+S.draft.pick+")."});
   var ex=roster(S.club).filter(function(p){return p.ct<=1&&!lastYr(p)}).length;
   if(ex&&mh)R.push({q:1,g:"kader",tab:"office",k:"officeContracts70",ic:"📝",t:"<b>"+ex+" Vertr"+(ex===1?"ag läuft":"äge laufen")+" aus.</b> Verlängere sie unter „Verträge“, sonst gehen die Spieler."});
@@ -4490,7 +4521,7 @@ var ARENA="data:image/webp;base64,UklGRtiMAABXRUJQVlA4IMyMAABwwAKdASqkAesCPtFWo0
 function celPaint(){var el=document.getElementById("cel");if(!el)return;if(!S||!S.cel||titleOn||S.club==null){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;el.innerHTML='<div class="cbox"><img src="'+CELIMG+'" alt="Dein Team feiert mit dem Pokal"><h2>🏆 MEISTER!</h2><p><b>'+esc(tname(S.club))+'</b> holt den Titel! Die Mannschaft feiert mit dem Pokal.</p><p class="meta">+200 Pucks · Der Pokal steht jetzt in deiner Vitrine.</p><button class="btn" data-act="celok">Weiter feiern ›</button></div>'}
 function titlePaint(){document.documentElement.setAttribute("data-theme",themeGet());var el=document.getElementById("title");if(!titleOn){el.hidden=true;el.innerHTML="";return}
-  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 80</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
+  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 81</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
   if(titleView==="load"){var sl=slotsGet();h+='<div class="tbt" style="text-align:left"><h2 style="justify-content:center">Spiel laden</h2>'+(slMsg?'<p class="msg">'+esc(slMsg)+'</p>':'')+(sl.filter(Boolean).length?[0,1,2,3,4].map(function(i){var o=sl[i];return o?'<button class="btn ghost" data-act="tload" data-n="'+i+'">Platz '+(i+1)+': '+esc(o.n)+'</button>':''}).join(""):'<p class="meta" style="text-align:center">Noch keine Spielstände gesichert. Im Spiel sicherst du sie über das Zahnrad oben rechts.</p>')+'<button class="btn" data-act="ldback">‹ Zurück</button></div>'}
   else if(ngAsk){h+='<div class="tbt"><p>Ein neues Spiel ersetzt deinen automatischen Spielstand. Gesicherte Plätze bleiben erhalten.</p><button class="btn bad" data-act="ngyes">Ja, neues Spiel</button><button class="btn ghost" data-act="ngno">‹ Zurück</button></div>'}
   else{h+='<div class="tbt ta4">'+(hasSave()?'<button class="btn" data-act="tcont">Weiterspielen</button><button class="btn ghost" data-act="ngask">Neues Spiel</button>':'<button class="btn" data-act="tnew">Neues Spiel</button>')+'<button class="btn ghost" data-act="tldv">Spiel laden</button><button class="btn ghost" data-act="help">ⓘ So funktioniert das Spiel</button><div class="ted"><div class="meta">Edition</div><div class="seg">'+[["norm","🏒 Normal"],["xmas","🎄 Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(edCur()===x[0])+'">'+x[1]+'</button>'}).join("")+'</div></div></div>'}
@@ -4528,7 +4559,7 @@ function helpHtml(){function sec(ic,t,b,o){return '<details class="hd"'+(o?' ope
   +'<button class="btn" data-act="helpclose">Verstanden, weiterspielen</button></div>'}
 function helpPaint(){var el=document.getElementById("help");el.hidden=!helpOpen;if(helpOpen){var y=el.scrollTop;el.innerHTML=helpHtml();el.scrollTop=y;edNode(el)}else el.innerHTML=""}
 var TUT=[["home","Hallo, ich bin <b>Coach Frosti</b>, dein Co-Trainer! Das hier ist dein Vereinsgelände. Tippe auf ein Gebäude, um dorthin zu gehen."],
- ["squad","Im <b>Kader</b> stellst du 4 Sturmreihen, 3 Verteidigerpaare und den Torhüter auf. Tippe zwei Plätze an, um zu tauschen. Oben wechselst du zu den Spezialteams und zur Liste aller Spieler. Das gelbe <b>?</b> erklärt dir überall die Einzelheiten."],
+ ["squad","Im <b>Kader</b> stellst du 4 Sturmreihen, 3 Verteidigerpaare und den Torhüter auf. Öffne eine Reihe und tippe zwei Plätze an, um zu tauschen. Oben wechselst du zu den Spezialteams und zur Liste aller Spieler. Das gelbe <b>?</b> erklärt dir überall die Einzelheiten."],
  ["office","Im <b>Büro</b> siehst du unter <b>Verein</b> dein Saisonziel und deine Halle, unter <b>Personal</b> Trainerstab und Verträge und unter <b>Ruhm</b> Erfolge, Ruhmeshalle und WM. Oben im blauen Kasten wechselst du die Reiter."],
  ["youth","Im <b>Nachwuchs</b> trainieren deine Talente. Ab 17 holst du sie in den Kader."],
  ["match","Unter <b>Spieltag</b> startest du das Live-Spiel, mit einem DEL-Team spielst du dort auch im <b>Europapokal</b>: 3 Drittel, bei Gleichstand Overtime und Penaltyschießen. Auf dem Eis siehst du jeden Spieler mit Rückennummer und die Strafbank. Geht es dir zu schnell, stell das Tempo auf „Langsam“."],
@@ -4568,7 +4599,7 @@ function render(){captureFolds64();tipPaint();try{euFix()}catch(x){}
   if(tab==="match"&&live){livePaint();if(!live.pause&&!live.brk&&live.ph!=="end"){clearTimeout(liveT);liveT=setTimeout(liveLoop,delay())}}
   renderBreak73();save();
 }
-function go(t){if(!titleOn&&pending64())return;if(t==="match"&&Date.now()<homeCooldown64)return;prevTab=NAVG[tab]==="extra"?prevTab:tab;if(t==="youth"&&tab!=="youth"){var ui=youthUi68();ui.view="talents";ui.ask=null;ui.last=null}tab=t;sel=null;pdet=null;sellAsk=false;profileReturn72=null;mgEdit=false;tmMsg="";shopMsg="";setMsg="";codeOut="";render();window.scrollTo(0,0)}
+function go(t){if(!titleOn&&pending64())return;if(t==="match"&&Date.now()<homeCooldown64)return;prevTab=NAVG[tab]==="extra"?prevTab:tab;if(t==="youth"&&tab!=="youth"){var ui=youthUi68();ui.view="talents";ui.ask=null;ui.last=null}if(t!==tab&&NAVG[t]==="kader"){foldReset81(t);if(t==="squad")sqv=0}tab=t;sel=null;pdet=null;sellAsk=false;profileReturn72=null;mgEdit=false;tmMsg="";shopMsg="";setMsg="";codeOut="";render();window.scrollTo(0,0)}
 /* ===== Klicks ===== */
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-tab],[data-act]");setTimeout(histSync,0);if(!t)return;
@@ -4576,7 +4607,7 @@ document.addEventListener("click",function(e){
   if(!titleOn&&pending64()&&["homeack64","celok","hlt","tip","tipx","help","helpclose"].indexOf(a)<0&&!menuOpen&&!helpOpen)return;
   if(["kick","quick","qsim"].indexOf(a)>=0&&startBlocked64())return;
   if(S&&["buy","buyc","sellask","sellyes","bidyes","nhlgo"].includes(a)&&(!transferOpen72()||live)){toast(live?"Während eines Spiels nicht möglich.":"Transferschluss – nächste Vorbereitung abwarten.");return}
-  if(a==="nav"&&NAV[t.dataset.g]){var ng=t.dataset.g,nf=NAVD[ng]||NAV[ng][0][0],nr=ng!=="home"&&ng!=="markt"&&NAVG[tab]!==ng?rFor("g",ng):null;if(nr){goKey(nr.k);return}go(NAVG[tab]===ng?nf:(navLast[ng]||nf));return}
+  if(a==="nav"&&NAV[t.dataset.g]){var ng=t.dataset.g,nf=NAVD[ng]||NAV[ng][0][0];if(ng==="kader"){go("squad");return}var nr=ng!=="home"&&ng!=="markt"&&NAVG[tab]!==ng?rFor("g",ng):null;if(nr){goKey(nr.k);return}go(NAVG[tab]===ng?nf:(navLast[ng]||nf));return}
   if(t.closest("#snav")){try{localStorage.setItem(SNAVK,"1")}catch(x){}}
   if(t.dataset.tab&&!a){if(titleOn||menuOpen){titleOn=false;menuOpen=false}go(t.dataset.tab);return}
   var p=t.dataset.p!=null?Q(+t.dataset.p):null;
@@ -4658,6 +4689,7 @@ document.addEventListener("click",function(e){
   case "sqorder63":sqOrder63=t.dataset.v;break;
   case "mkorder63":mkOrder63=t.dataset.v;break;
   case "sqv":sqv=+t.dataset.v;sel=null;break;
+  case "exall81":exAll81=!exAll81;break;
   case "ln78":if(["f","d","g"].indexOf(t.dataset.v)>=0)sqLn78=t.dataset.v;break;
   case "spon78":spPick78(+t.dataset.v);break;
   case "fare78":farePlay78(false);break;
