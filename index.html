@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="de" data-ed="norm"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bully-Manager – Version 75</title>
+<title>Bully-Manager – Version 76</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#08131F">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -2950,22 +2950,31 @@ function pref75(k){try{return localStorage.getItem(k)!=="0"}catch(e){return true
 function setPref75(k,v){try{localStorage.setItem(k,v?"1":"0")}catch(e){}}
 function wake75(){if(!pref75(SNDK75))return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!AC75)AC75=new C();if(AC75.state==="suspended")AC75.resume()}catch(e){}}
 document.addEventListener("click",wake75,true);
-function tone75(type,f0,f1,at,len,vol){var c=AC75,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.04,len/4));g.gain.setValueAtTime(vol,t+len*.7);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+len+.02)}
+/* Version 76: alles läuft über einen gemeinsamen Tiefpass und Kompressor, damit nichts schrill klingt */
+var OUT76=null,OUTC76=null;
+function out76(){var c=AC75;if(OUTC76!==c){OUTC76=c;var f=c.createBiquadFilter(),k=c.createDynamicsCompressor(),g=c.createGain();f.type="lowpass";f.frequency.value=1900;f.Q.value=.5;k.threshold.value=-20;k.ratio.value=5;g.gain.value=.85;f.connect(k);k.connect(g);g.connect(c.destination);OUT76=f}return OUT76}
+function env76(g,t,len,vol,att){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,t+Math.max(att,len*.55));g.gain.linearRampToValueAtTime(0,t+len)}
+function hit76(f0,f1,at,len,vol){var c=AC75,t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g);g.connect(out76());o.start(t);o.stop(t+len+.03)}
+// Nebelhorn: tiefe, leicht verstimmte Stimmen hinter einem eigenen Tiefpass
+function horn76(notes,at,len,vol){var c=AC75,t=c.currentTime+at,f=c.createBiquadFilter(),g=c.createGain();f.type="lowpass";f.Q.value=.4;f.frequency.setValueAtTime(350,t);f.frequency.linearRampToValueAtTime(850,t+.25);f.frequency.linearRampToValueAtTime(420,t+len);env76(g,t,len,vol,.12);f.connect(g);g.connect(out76());
+  notes.forEach(function(n){[-5,5].forEach(function(d){var o=c.createOscillator();o.type="sawtooth";o.frequency.value=n;o.detune.value=d;o.connect(f);o.start(t);o.stop(t+len+.03)})})}
 var NOISE75=null;
-function noise75(freq,q,at,len,vol,att){var c=AC75,t=c.currentTime+at;if(!NOISE75){NOISE75=c.createBuffer(1,c.sampleRate*2,c.sampleRate);var d=NOISE75.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}
-  var n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=NOISE75;n.loop=true;f.type="bandpass";f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);n.stop(t+len+.02)}
+function noise76(type,freq,q,at,len,vol,att){var c=AC75,t=c.currentTime+at;if(!NOISE75){NOISE75=c.createBuffer(1,c.sampleRate*3,c.sampleRate);var d=NOISE75.getChannelData(0),l=0;for(var i=0;i<d.length;i++){l=.82*l+.18*(Math.random()*2-1);d[i]=l*2.2}}
+  var n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=NOISE75;n.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setTargetAtTime(0,t+att+(len-att)*.25,(len-att)*.2);n.connect(f);f.connect(g);g.connect(out76());n.start(t,Math.random()*2);n.stop(t+len+.4)}
+function crowd76(at,len,vol){noise76("bandpass",480,.5,at,len,vol,.45);noise76("bandpass",850,.7,at+.15,len*.85,vol*.55,.6)}
+function whistle76(at){var c=AC75,t=c.currentTime+at,o=c.createOscillator(),m=c.createOscillator(),mg=c.createGain(),g=c.createGain();o.type="sine";o.frequency.value=1250;m.frequency.value=26;mg.gain.value=28;m.connect(mg);mg.connect(o.frequency);env76(g,t,.3,.05,.04);o.connect(g);g.connect(out76());o.start(t);m.start(t);o.stop(t+.33);m.stop(t+.33);noise76("bandpass",1250,3,at,.26,.05,.03)}
 function snd75(k){if(!pref75(SNDK75)||!AC75||AC75.state!=="running")return;try{
-  if(k==="goal"){[196,247,294].forEach(function(f){tone75("sawtooth",f,f,0,1.5,.05)});noise75(900,.6,.1,3,.2,.3);noise75(1700,.8,.2,2.4,.09,.4)}
-  else if(k==="against"){tone75("sawtooth",150,140,0,.8,.05);noise75(380,.8,.1,1.4,.09,.3)}
-  else if(k==="whistle"){[0,.16].forEach(function(a){tone75("square",2350,2450,a,.13,.025);tone75("sine",2900,2820,a,.13,.04)})}
-  else if(k==="horn"){[175,220].forEach(function(f){tone75("sawtooth",f,f,0,1.1,.06)})}
-  else if(k==="shot"){noise75(1500,.9,0,.09,.3,.004);tone75("triangle",190,70,0,.1,.16)}
-  else if(k==="post"){tone75("sine",1750,1700,0,.7,.12);tone75("sine",2630,2600,0,.45,.06)}
-  else if(k==="save"){noise75(260,1,0,.14,.35,.005);noise75(750,.7,.08,1.1,.08,.2)}
+  if(k==="goal"){horn76([146.8,220,293.7],0,1.6,.065);crowd76(.25,3.2,.26)}
+  else if(k==="against")noise76("lowpass",330,.4,0,1.5,.22,.35);
+  else if(k==="whistle")whistle76(0);
+  else if(k==="horn")horn76([130.8,196],0,1,.075);
+  else if(k==="shot"){hit76(240,110,0,.12,.3);noise76("lowpass",1000,.5,0,.09,.4,.004)}
+  else if(k==="post"){hit76(520,490,0,.24,.2);hit76(240,150,0,.14,.2)}
+  else if(k==="save"){hit76(200,100,0,.15,.3);noise76("lowpass",550,.5,0,.12,.3,.006)}
 }catch(e){}}
 function buzz75(p){if(pref75(VIBK75)&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
 function eventSnd75(L,e){if(e.kind==="goal"){var mine=e.s===L.me;snd75(mine?"goal":"against");buzz75(mine?[140,70,140,70,280]:[90])}else if(e.kind==="post"){snd75("post");buzz75(30)}else if(e.kind==="save")snd75("save")}
-function sndHtml75(){return '<div class="panel"><h3>Ton und Vibration</h3>'+[["snd75",SNDK75,"Ton im Live-Spiel","Torsirene, Pfiffe, Schüsse und Jubel."],["vib75",VIBK75,"Vibration bei Toren","Funktioniert auf Android-Geräten."]].map(function(x){var on=pref75(x[1]);return '<button class="btn ghost rot75" data-act="'+x[0]+'" aria-pressed="'+on+'"><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span><i class="sw75'+(on?' on':'')+'" aria-hidden="true"></i></button>'}).join("")+'</div>'}
+function sndHtml75(){return '<div class="panel"><h3>Ton und Vibration</h3>'+[["snd75",SNDK75,"Ton im Live-Spiel","Torhorn, Pfiffe, Schüsse und Jubel."],["vib75",VIBK75,"Vibration bei Toren","Funktioniert auf Android-Geräten."]].map(function(x){var on=pref75(x[1]);return '<button class="btn ghost rot75" data-act="'+x[0]+'" aria-pressed="'+on+'"><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span><i class="sw75'+(on?' on':'')+'" aria-hidden="true"></i></button>'}).join("")+'</div>'}
 function pan75(L,x,y){var r=document.querySelector("#stage57 .rink");if(!r)return;var a=useArena61(L),q=onScreen61(L,x,y)[0]/(a?1368:300),z=1.45;r.style.setProperty("--pan75",(-clamp(q*z-.5,0,z-1)/z*100).toFixed(1)+"%")}
 function slotSet(x,id){if(x.k==="f"||x.k==="d"||x.k==="g")S.rotB=null;if(x.k==="pp"||x.k==="pk"){var u=S.spl[x.k],j=u.indexOf(id);if(j>=0&&j!==x.i)u[j]=u[x.i];u[x.i]=id;return}if(x.k==="f")S.ln.f[x.r][x.i]=id;else if(x.k==="d")S.ln.d[x.r][x.i]=id;else if(x.k==="g")S.ln.g[x.i]=id}
 function slotPos(x){return x.k==="pp"?(x.i<3?"F":"D"):x.k==="pk"?(x.i<2?"F":"D"):x.k==="f"?"F":x.k==="d"?"D":"G"}
@@ -4187,7 +4196,7 @@ function vFb(){var h=back("setback")+'<h2>💬 Feedback</h2>';if(fbMsg)h+='<div 
    +'<div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="fbwa">📱 Per WhatsApp</button><button class="btn sm ghost" data-act="fbmail">✉️ Per E-Mail</button></div>'
    +'<p class="meta" style="margin:8px 0 0">Es öffnet sich WhatsApp oder dein E-Mail-Programm mit dem fertigen Text'+(FBMAIL||FBWA?'.':'. Du wählst dort selbst, an wen es geht.')+'</p></div>';
   return h}
-function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+'<h2>Einstellungen</h2><p class="meta" style="margin:-6px 0 12px">Bully-Manager · Version 75</p>';
+function vSettings(){var g75=['','','',''],ed=S.ed||"norm",sl=slotsGet(),h=back("setback")+'<h2>Einstellungen</h2><p class="meta" style="margin:-6px 0 12px">Bully-Manager · Version 76</p>';
   if(setMsg)h+='<div class="msg" role="status">'+esc(setMsg)+'</div>';
   g75[2]+='<div class="panel" id="savep"><h3>💾 Spielstand sichern'+tip("save")+'</h3><p class="meta" style="margin:0 0 6px">Sichere deinen Spielstand als Datei. Zum Umziehen aufs Tablet oder ein neues Handy schickst du die Datei an dich selbst und tippst dort auf „Datei laden“.</p><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-act="fexp">💾 Als Datei sichern</button>'+(canShareFile()?'<button class="btn sm ghost" data-act="fshare">📤 Teilen</button>':'')+'<label class="btn sm ghost" style="cursor:pointer">📂 Datei laden<input type="file" id="fimp" accept=".json,application/json" hidden></label></div></div>';
   g75[0]+='<div class="panel"><h3>Edition</h3><div class="seg">'+[["norm","Normal"],["xmas","Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(ed===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><p class="meta" style="margin:6px 0 0">Die Edition ändert Farben und einige Begriffe. Regeln und Spielstand bleiben gleich.</p></div>';
@@ -4274,7 +4283,7 @@ var ARENA="data:image/webp;base64,UklGRtiMAABXRUJQVlA4IMyMAABwwAKdASqkAesCPtFWo0
 function celPaint(){var el=document.getElementById("cel");if(!el)return;if(!S||!S.cel||titleOn||S.club==null){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;el.innerHTML='<div class="cbox"><img src="'+CELIMG+'" alt="Dein Team feiert mit dem Pokal"><h2>🏆 MEISTER!</h2><p><b>'+esc(tname(S.club))+'</b> holt den Titel! Die Mannschaft feiert mit dem Pokal.</p><p class="meta">+200 Pucks · Der Pokal steht jetzt in deiner Vitrine.</p><button class="btn" data-act="celok">Weiter feiern ›</button></div>'}
 function titlePaint(){document.documentElement.setAttribute("data-theme",themeGet());var el=document.getElementById("title");if(!titleOn){el.hidden=true;el.innerHTML="";return}
-  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 75</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
+  el.hidden=false;var X=edCur()==="xmas",h='<img class="tar" src="'+ARENA+'" alt="">'+crystalsHtml()+'<div class="wsp ta0">Wallace Simulations präsentiert</div><div class="tlg">'+emblemSvg("t",X)+'</div><h1 class="tnm ta2">BULLY-MANAGER</h1><p class="tsub ta3">Das Eishockey-Managerspiel</p><p class="ver56 ta3">Version 76</p>'+(X?'<div class="trib ta3">🎄 Weihnachts-Edition</div>':'');
   if(titleView==="load"){var sl=slotsGet();h+='<div class="tbt" style="text-align:left"><h2 style="justify-content:center">Spiel laden</h2>'+(slMsg?'<p class="msg">'+esc(slMsg)+'</p>':'')+(sl.filter(Boolean).length?[0,1,2,3,4].map(function(i){var o=sl[i];return o?'<button class="btn ghost" data-act="tload" data-n="'+i+'">Platz '+(i+1)+': '+esc(o.n)+'</button>':''}).join(""):'<p class="meta" style="text-align:center">Noch keine Spielstände gesichert. Im Spiel sicherst du sie über das Zahnrad oben rechts.</p>')+'<button class="btn" data-act="ldback">‹ Zurück</button></div>'}
   else if(ngAsk){h+='<div class="tbt"><p>Ein neues Spiel ersetzt deinen automatischen Spielstand. Gesicherte Plätze bleiben erhalten.</p><button class="btn bad" data-act="ngyes">Ja, neues Spiel</button><button class="btn ghost" data-act="ngno">‹ Zurück</button></div>'}
   else{h+='<div class="tbt ta4">'+(hasSave()?'<button class="btn" data-act="tcont">Weiterspielen</button><button class="btn ghost" data-act="ngask">Neues Spiel</button>':'<button class="btn" data-act="tnew">Neues Spiel</button>')+'<button class="btn ghost" data-act="tldv">Spiel laden</button><button class="btn ghost" data-act="help">ⓘ So funktioniert das Spiel</button><div class="ted"><div class="meta">Edition</div><div class="seg">'+[["norm","🏒 Normal"],["xmas","🎄 Weihnachten"]].map(function(x){return '<button data-act="ed" data-e="'+x[0]+'" aria-pressed="'+(edCur()===x[0])+'">'+x[1]+'</button>'}).join("")+'</div></div></div>'}
@@ -4335,7 +4344,7 @@ function helpHtml(){function sec(ic,t,b,o){return '<details class="hd"'+(o?' ope
   +sec("📈","Schwierigkeit und Konkurrenz","<p>In den Einstellungen unter „Spiel“ wählst du <b>Leicht</b>, <b>Normal</b> oder <b>Schwer</b>. Vor jeder neuen Saison holen die anderen Vereine neue Spieler, damit sie mit dir mithalten. Je schwerer, desto näher rücken sie. Eine Änderung wirkt ab der nächsten Saison.</p>")
   +sec("🔄","Automatische Rotation","<p>Unter Kader → Reihen schaltest du die Rotation ein. Vor jedem Spiel bekommen dann müde Spieler eine Pause: Fitte Stürmer rücken aus den hinteren Reihen auf, Ersatzspieler springen ein. Sind alle erholt, gilt wieder deine eigene Aufstellung.</p>")
   +sec("🏗️","Große Projekte und Vereinsrekorde","<p>Im Büro unter <b>Verein</b> findest du große Ziele für viele Pucks: den Eispalast, das Nachwuchs-Internat, das Vereinsmuseum und einmal pro Saison einen Weltstar. Unter <b>Ruhm</b> stehen die Vereinsrekorde. Fällt einer, steht es im Postfach.</p>")
-  +sec("🔊","Ton und Vibration","<p>Im Live-Spiel hörst du Torsirene, Pfiffe und Jubel. Mit 🔊 über dem Eis schaltest du den Ton aus und an, die Vibration in den Einstellungen unter „Anzeige und Ton“.</p>")
+  +sec("🔊","Ton und Vibration","<p>Im Live-Spiel hörst du Torhorn, Pfiffe und Jubel. Mit 🔊 über dem Eis schaltest du den Ton aus und an, die Vibration in den Einstellungen unter „Anzeige und Ton“.</p>")
   +sec("💾","Speichern","<p>Das Spiel speichert nach jeder Aktion automatisch in diesem Browser. In den Einstellungen sicherst du zusätzlich bis zu 5 Spielstände. Mit „Als Datei sichern“ nimmst du deinen Spielstand auf ein anderes Gerät mit. Dort lädst du auch ein eigenes Wappen-Bild hoch. Es bleibt nur auf deinem Gerät.</p>")
   +'<button class="btn" data-act="helpclose">Verstanden, weiterspielen</button></div>'}
 function helpPaint(){var el=document.getElementById("help");el.hidden=!helpOpen;if(helpOpen){var y=el.scrollTop;el.innerHTML=helpHtml();el.scrollTop=y;edNode(el)}else el.innerHTML=""}
